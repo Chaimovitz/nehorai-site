@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>נהוראי אמזלג · מספרה</title>
+<meta name="claude:search" content="Landing page for a one-man neighborhood barbershop, in Hebrew with an English switch. White editorial magazine style: a wide black masthead, a cover photo, a mint-turquoise table of contents, a story in columns, a gallery for real client photos, a price list that opens WhatsApp, and a dark booking section. Barber website, barbershop site.">
+<meta name="description" content="מספרה שכונתית עם ספר אחד. פייד וקווים מדויקים. קובעים תור בוואטסאפ.">
+<!-- Prévia com dados provisórios e fotos de clima: tirar o noindex quando os dados e as fotos reais entrarem -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<!-- Endereço do GitHub Pages. Se mudar de domínio, trocar aqui, no og:image e no CONFIG.siteUrl -->
+<link rel="canonical" href="https://chaimovitz.github.io/nehorai-site/">
+<meta property="og:url" content="https://chaimovitz.github.io/nehorai-site/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nehorai Amzalag · Barber">
+<meta property="og:description" content="מספרה שכונתית עם ספר אחד. פייד וקווים מדויקים. קובעים תור בוואטסאפ.">
+<meta property="og:image" content="https://chaimovitz.github.io/nehorai-site/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Noto+Sans+Hebrew:wdth,wght@62.5..100,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/cover-1200.webp" imagesrcset="img/cover-760.webp 760w, img/cover-1200.webp 1200w" imagesizes="56vw" media="(min-width: 900px)">
+<link rel="preload" as="image" href="img/cover-m-800.webp" media="(max-width: 899px)">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --paper:#FFFFFF; --ink:#121212; --ink2:#2F2F2F; --mute:#666361; --hair:#E6E3DF; --hair2:#D6D2CC;
+  --mint:#43C9A8; --teal:#1C7363; --teal-ink:#145A4E; --night:#141615; --night-line:#373B39; --night-mute:#A8A6A1;
+  --pad:clamp(20px,4.45vw,64px); --max:1440px;
+  --cw:calc(min(100vw, var(--max)) - 2 * var(--pad));
+  --k:1; --ease:cubic-bezier(.2,.7,.2,1);
+  --f-he:"Noto Sans Hebrew","Archivo",system-ui,sans-serif;
+  --f-en:"Archivo","Noto Sans Hebrew",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono","Noto Sans Hebrew",ui-monospace,monospace;
+  --f-wide:"Archivo",system-ui,sans-serif;
+}
+html[lang="en"]{--k:.84}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-he);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+html[lang="en"] body{font-family:var(--f-en)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+p{margin:0;text-wrap:pretty}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 14px;text-decoration:none}
+.skip:focus{top:12px}
+.mono{font-family:var(--f-mono)}
+.arr::before{content:"←";display:inline-block;transition:transform .3s var(--ease)}
+html[dir="ltr"] .arr::before{content:"→"}
+.ph{border-bottom:1px dashed currentColor;opacity:.78}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--ink)}
+.top-in{height:60px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.top-start{position:relative;min-width:0;flex:1;height:100%;display:flex;align-items:center}
+.issue{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .35s,transform .35s var(--ease)}
+:lang(he) .issue{letter-spacing:.04em;font-size:13px}
+.wm{position:absolute;inset-inline-start:0;top:50%;font-family:var(--f-wide);font-weight:900;font-stretch:125%;font-size:20px;line-height:1;letter-spacing:-.02em;text-decoration:none;direction:ltr;opacity:0;transform:translateY(-10%);pointer-events:none;transition:opacity .35s,transform .35s var(--ease)}
+.top.scrolled .issue{opacity:0;transform:translateY(-8px)}
+.top.scrolled .wm{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.top-end{display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
+.nav{display:flex;gap:clamp(16px,2vw,28px)}
+.nav a,.lang{font-size:15px;text-decoration:none;background:none;border:0;padding:6px 0;cursor:pointer;background-image:linear-gradient(var(--mint),var(--mint));background-size:0 2px;background-repeat:no-repeat;background-position:100% 100%;transition:background-size .3s var(--ease)}
+html[dir="ltr"] .nav a,html[dir="ltr"] .lang{background-position:0 100%}
+.nav a:hover,.lang:hover{background-size:100% 2px}
+.lang{font-family:var(--f-mono);font-size:13px;letter-spacing:.08em}
+/* buttons — 1 main (mint, the booking action) · 2 line (outline, secondary) · 3 text link (.ul). Two sizes only: 56px and 44px. */
+.btn{--bh:56px;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:var(--bh);padding:0 28px;border:1.5px solid var(--ink);font-size:17px;font-weight:700;line-height:1.15;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+html[lang="en"] .btn{font-weight:600}
+.btn svg{flex:none;width:20px;height:20px}
+.btn-s{--bh:44px;gap:8px;padding:0 18px;font-size:15px;font-weight:600}
+.btn-main{background:var(--mint);color:var(--ink)}
+.btn-main:hover{background:var(--ink);color:var(--mint)}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--mint)}
+.btn .arr::before{font-weight:400}
+.btn:hover .arr::before{transform:translateX(-4px)}
+html[dir="ltr"] .btn:hover .arr::before{transform:translateX(4px)}
+@media (max-width:899px){.nav{display:none}}
+
+/* ---------- cover ---------- */
+.mast{margin:0;padding-top:clamp(16px,2vw,28px);font-family:var(--f-wide);font-weight:900;font-stretch:125%;font-size:calc(var(--cw) * .162);line-height:.8;letter-spacing:-.03em;text-align:center;direction:ltr;white-space:nowrap}
+.rule{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(10px,1.2vw,16px);padding:14px 0;border-bottom:1px solid var(--ink);font-family:var(--f-mono);font-size:12px;letter-spacing:.18em;line-height:1.3;direction:ltr}
+.cover-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4.4vw,64px);align-items:stretch}
+.cover-copy{display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:clamp(36px,3.6vw,52px) 0 clamp(40px,4vw,60px)}
+.h1{margin:0;font-weight:800;font-stretch:92%;font-size:calc(var(--k) * clamp(46px,5.4vw,80px));line-height:1;letter-spacing:-.012em}
+html[lang="en"] .h1{font-stretch:100%;letter-spacing:-.025em;word-spacing:.05em;line-height:.98}
+@media (min-width:900px){html[lang="en"] .h1{font-size:calc(.76 * clamp(46px,5.4vw,80px))}}
+.lead{font-size:clamp(17px,1.32vw,19px);line-height:1.65;color:var(--ink2);max-width:30em}
+.cta{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.status{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.status .dot{width:7px;height:7px;border-radius:50%;background:#B9B5AF;flex:none}
+.status.open .dot{background:var(--mint)}
+.lines{list-style:none;margin:auto 0 0;padding:0;width:100%;border-top:1px solid var(--ink)}
+.lines a{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--hair2);font-size:16px;text-decoration:none;transition:color .2s}
+.lines a:hover{color:var(--teal)}
+.lines .n{font-family:var(--f-mono);font-size:12px;color:var(--mute)}
+.cover-fig{margin:0;position:relative;display:flex;flex-direction:column;min-height:560px}
+.cover-fig picture{display:block;flex:1;min-height:0;contain:size}
+.cover-fig img{width:100%;height:100%;object-fit:cover;object-position:35% 100%}
+.js .mast{animation:rise 1s var(--ease) both}
+.js .cover-fig img{animation:fade 1.4s .15s ease both}
+@keyframes rise{from{opacity:0;translate:0 22px}}
+@keyframes fade{from{opacity:0;scale:1.025}}
+@media (max-width:899px){
+  .rule-mid{display:none}
+  .rule{font-size:11px;letter-spacing:.14em;padding:11px 0}
+  .cover-grid{grid-template-columns:1fr;gap:0}
+  .cover-fig{order:-1;margin-inline:calc(var(--pad) * -1)}
+  .cover-fig{min-height:0}
+  .cover-fig picture{flex:none;contain:none}
+  .cover-fig img{height:auto;aspect-ratio:4/3;object-position:50% 50%}
+  .cover-copy{padding:22px 0 48px;gap:18px}
+  .h1{font-size:calc(var(--k) * clamp(44px,12.4vw,72px))}
+  .lines{display:none}
+  .cta,.cta .btn{width:100%}
+}
+
+/* ---------- table of contents ---------- */
+.toc{background:var(--mint)}
+.toc .wrap{padding-block:clamp(56px,6vw,88px)}
+.eyebrow{display:flex;align-items:baseline;gap:12px;margin:0;font-size:14px;font-weight:500;letter-spacing:.02em}
+.eyebrow .n{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;color:var(--teal)}
+html[lang="en"] .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.toc .eyebrow{margin-bottom:22px}
+.toc-row{display:grid;grid-template-columns:clamp(72px,9vw,140px) minmax(0,1fr) minmax(0,1.1fr) 32px;gap:24px;align-items:baseline;padding:22px 0;border-top:1px solid var(--ink);text-decoration:none}
+.toc-row:last-child{border-bottom:1px solid var(--ink)}
+.toc-n{font-family:var(--f-wide);font-weight:900;font-stretch:125%;font-size:clamp(32px,3.6vw,54px);line-height:1;direction:ltr;text-align:start}
+.toc-t{font-weight:700;font-size:clamp(26px,2.7vw,40px);line-height:1.1}
+.toc-d{font-size:17px;line-height:1.5;color:var(--ink2)}
+.toc-a{font-size:24px;line-height:1;justify-self:end}
+.toc-row:hover .arr::before{transform:translateX(-6px)}
+html[dir="ltr"] .toc-row:hover .arr::before{transform:translateX(6px)}
+@media (max-width:899px){
+  .toc-row{grid-template-columns:52px minmax(0,1fr) 24px;gap:6px 16px;padding:18px 0}
+  .toc-t{grid-column:2;font-size:26px}
+  .toc-d{grid-column:2;grid-row:2;font-size:15px}
+  .toc-a{grid-column:3;grid-row:1 / span 2;align-self:center;font-size:20px}
+  .toc-n{font-size:28px}
+}
+
+/* ---------- sections ---------- */
+.sec{padding-block:clamp(72px,8.4vw,120px)}
+.sec + .sec{padding-top:0}
+.sec-top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:1px solid var(--ink);padding-top:16px;margin-bottom:clamp(22px,2.6vw,34px)}
+.ul{font-size:16px;text-decoration:none;padding-bottom:3px;border-bottom:3px solid var(--mint);white-space:nowrap;transition:color .2s}
+.ul:hover{color:var(--teal)}
+.ul:hover .arr::before{transform:translateX(-4px)}
+html[dir="ltr"] .ul:hover .arr::before{transform:translateX(4px)}
+.h2{margin:0 0 clamp(36px,4.2vw,60px);font-weight:800;font-stretch:92%;font-size:calc(var(--k) * clamp(38px,5.4vw,78px));line-height:1.02;letter-spacing:-.012em;max-width:16em}
+html[lang="en"] .h2{font-stretch:100%;letter-spacing:-.025em;word-spacing:.06em;line-height:1}
+
+/* story */
+.story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr);gap:clamp(24px,2.6vw,40px);align-items:start}
+.story-grid p{font-size:17px;line-height:1.8;color:var(--ink2)}
+.story-grid p.todo{color:var(--mute)}
+.fig{margin:0}
+.fig img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.cap{display:flex;gap:10px;margin-top:12px;font-size:13px;line-height:1.5;color:var(--mute)}
+.cap .n{font-family:var(--f-mono);font-size:12px}
+@media (max-width:1099px){.story-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr}.story-grid .fig{grid-column:2;grid-row:1 / span 3}}
+@media (max-width:699px){.story-grid{grid-template-columns:1fr;grid-template-rows:none;gap:22px}.story-grid .fig{grid-column:auto;grid-row:auto;order:2;margin-block:10px}.story-grid p:nth-of-type(n+2){order:3}}
+
+/* works */
+.works-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,22.5vw,320px);gap:14px}
+.works-grid > :first-child{grid-column:span 2;grid-row:span 2}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;background:#F4F3F1;border:1px dashed #BDB8B1;color:#5E5A55;text-align:center}
+.tile b{font-family:var(--f-mono);font-weight:500;font-size:13px}
+.tile span{font-size:13px}
+.tile-btn{padding:0;border:0;background:#EEE;cursor:zoom-in;overflow:hidden}
+.tile-btn img{width:100%;height:100%;object-fit:cover;transition:scale .6s var(--ease)}
+.tile-btn:hover img{scale:1.03}
+@media (max-width:699px){.works-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:42vw;gap:10px}}
+
+/* prices — one row per service. Hierarchy: name (biggest) > price (bold figures, own column) > duration (quiet).
+   Missing data shows as a dashed field to fill, never an invented value. */
+.strip{margin:0 0 clamp(32px,4vw,56px)}
+.strip img{width:100%;height:clamp(130px,17vw,250px);object-fit:cover}
+.ptable{list-style:none;margin:0;padding:0}
+.prow{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) 184px;grid-template-areas:"name time price book";column-gap:24px;align-items:center;min-height:88px;padding:18px 0;border-bottom:1px solid var(--hair2)}
+.prow.head{min-height:0;padding:0 0 12px;border-top:1px solid var(--ink);padding-top:14px;border-bottom-color:var(--ink);font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--mute)}
+:lang(he) .prow.head{font-family:var(--f-he);font-size:14px;letter-spacing:0}
+.ptable .prow:last-child{border-bottom-color:var(--ink)}
+.p-name{grid-area:name;font-size:clamp(22px,2vw,28px);font-weight:700;line-height:1.2}
+.p-time{grid-area:time;display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink2)}
+.p-time svg{display:none;flex:none;width:16px;height:16px;color:var(--mute)}
+.p-price{grid-area:price;font-family:var(--f-wide);font-weight:700;font-size:clamp(20px,1.8vw,26px);line-height:1;font-variant-numeric:tabular-nums}
+.p-book{grid-area:book;justify-self:end}
+.fld{display:inline-block;padding:4px 10px;border:1px dashed #ADA79F;background:#F6F5F2;color:#6A6661;font-family:var(--f-mono);font-size:13px;font-weight:400;line-height:1.4;letter-spacing:0;white-space:nowrap}
+.p-price .fld{padding:5px 12px;font-size:15px}
+.pnotes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:16px;font-size:14px;line-height:1.55;color:var(--mute)}
+/* booking button inside a row: outline with a turquoise WhatsApp cell, the whole button turns turquoise on hover */
+.btn-book{gap:0;padding:0;overflow:hidden}
+.btn-book .ic{display:grid;place-items:center;align-self:stretch;width:44px;background:var(--mint);border-inline-end:1.5px solid var(--ink);transition:background-color .2s,color .2s}
+.btn-book .ic svg{width:18px;height:18px}
+.btn-book .tx{flex:1;padding:0 18px;text-align:center}
+.btn-book:hover{background:var(--mint)}
+.btn-book:hover .ic{background:var(--ink);color:var(--mint)}
+@media (max-width:699px){
+  .prow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name price" "time time" "book book";gap:8px 16px;min-height:0;padding:20px 0 22px}
+  .prow.head{display:none}
+  .ptable{border-top:1px solid var(--ink)}
+  .p-price{justify-self:end}
+  .p-time svg{display:block}
+  .p-book{justify-self:stretch;margin-top:8px}
+  .pnotes{flex-direction:column}
+}
+
+/* booking */
+.book{background:var(--night);color:#F2F1EE}
+.book .ph{opacity:.9}
+.book-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center;padding-block:clamp(72px,8.4vw,120px)}
+.book .eyebrow{margin-bottom:24px}
+.book .eyebrow .n{color:var(--mint)}
+.h-book{margin:0 0 24px;font-weight:800;font-stretch:92%;font-size:calc(var(--k) * clamp(48px,6.4vw,92px));line-height:.98;letter-spacing:-.015em}
+html[lang="en"] .h-book{font-stretch:100%;letter-spacing:-.025em;word-spacing:.06em}
+.book-p{max-width:30em;margin-bottom:32px;font-size:18px;line-height:1.65;color:#CFCDC8}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px 32px;margin-top:clamp(44px,5vw,64px);font-size:16px;line-height:1.6}
+.info > div{border-top:1px solid var(--night-line);padding-top:14px;min-width:0}
+.info .ph{display:inline-block;padding:3px 10px;border:1px dashed #6B6F6D;background:#1C1F1E;color:#C9C6C0;opacity:1;font-size:14px;line-height:1.5}
+.info .lbl{margin-bottom:6px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--night-mute)}
+:lang(he) .info .lbl{font-family:var(--f-he);font-size:13px;letter-spacing:.02em}
+.info a:not(.btn){color:#fff;text-decoration:none;border-bottom:1px solid var(--mint)}
+.info .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.book .btn-main{border-color:var(--mint)}
+.book .btn-main:hover{background:#F2F1EE;border-color:#F2F1EE;color:var(--ink)}
+.book .btn-line{color:#F2F1EE;border-color:#6B6F6D}
+.book .btn-line:hover{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.book :focus-visible{outline-color:var(--mint)}
+.hours{list-style:none;margin:0;padding:0;font-size:14px}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+.hours li.today{color:var(--mint)}
+.book-fig{margin:0}
+.book-fig img{width:100%;aspect-ratio:4/5;object-fit:cover}
+@media (max-width:899px){
+  .book-grid{grid-template-columns:1fr}
+  .book-fig img{aspect-ratio:4/3;object-position:50% 70%}
+  .book .btn-main{width:100%}
+}
+@media (max-width:479px){.info{grid-template-columns:1fr;gap:20px}}
+
+/* footer */
+.ftr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px 24px;padding-block:28px;font-size:13px;color:var(--mute)}
+.ftr #footTxt{text-align:center}
+.ftr button{justify-self:end}
+@media (max-width:599px){.ftr{grid-template-columns:1fr auto}.ftr #footTxt{grid-column:1 / -1;grid-row:2;text-align:start}}
+.ftr .wm-s{justify-self:start;font-family:var(--f-wide);font-weight:900;font-stretch:125%;font-size:16px;color:var(--ink);letter-spacing:-.02em;direction:ltr}
+.ftr button{background:none;border:0;padding:4px 0;cursor:pointer;border-bottom:2px solid var(--mint);font-size:13px}
+
+/* lightbox */
+.lb{padding:0;border:0;background:transparent;max-width:min(92vw,1100px)}
+.lb::backdrop{background:rgba(255,255,255,.94)}
+.lb img{max-height:86vh;width:auto}
+.lb button{position:fixed;top:16px;inset-inline-end:20px;width:44px;height:44px;background:var(--ink);color:#fff;border:0;font-size:24px;cursor:pointer}
+
+/* reveal */
+.js .rv{opacity:0;translate:0 18px;transition:opacity .9s ease,translate .9s var(--ease)}
+.js .rv.in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;translate:none;transition:none}
+  .js .mast,.js .cover-fig img{animation:none}
+  .arr::before{transition:none}
+}
+
+/* ---------- review mode (only for Thomas; CONFIG.review=false or ?review=0 hides it) ---------- */
+.rv-note{display:none}
+html.review .rv-note{display:block;margin-top:8px;padding:6px 10px;background:#FFF0A3;color:#121212;font:500 12px/1.45 system-ui,sans-serif;direction:ltr;text-align:left}
+html.review [data-review]:not(img){background-color:#FFF0A3;color:#121212;box-shadow:0 0 0 4px #FFF0A3;-webkit-box-decoration-break:clone;box-decoration-break:clone;cursor:help}
+html.review img[data-review],html.review .works-grid[data-review]{background:none;box-shadow:none;outline:3px dashed #D9A400;outline-offset:-3px}
+html.review .ptable[data-review]{background:none;box-shadow:none;outline:3px dashed #D9A400;outline-offset:6px}
+html.review .rv-focus{outline:3px solid #D9A400!important;outline-offset:6px!important}
+.rvp{position:fixed;left:14px;bottom:14px;z-index:90;display:flex;align-items:stretch;max-width:min(440px,calc(100vw - 28px));background:#121212;color:#fff;font:500 13px/1.35 system-ui,sans-serif;direction:ltr;text-align:left;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.rvp button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:10px 12px}
+.rvp .rvp-main{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;border-inline:1px solid #333;text-align:left}
+.rvp .rvp-main b{color:#FFE066;font-weight:600}
+.rvp .rvp-main span{max-width:300px;white-space:normal}
+.rvp .rvp-off{color:#bbb;font-size:12px}
+@media (max-width:599px){.rvp{top:68px;bottom:auto;left:10px;max-width:calc(100vw - 20px);font-size:12px}.rvp button{padding:8px 10px}.rvp .rvp-main span{display:none}.rvp.active .rvp-main span{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">דילוג לתוכן</a>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <div class="top-start">
+      <p class="issue" id="issue">גיליון 01</p>
+      <a class="wm" href="#main" lang="en">NEHORAI</a>
+    </div>
+    <div class="top-end">
+      <nav class="nav" aria-label="ניווט ראשי" data-i18n-aria="navAria">
+        <a href="#story" data-i18n="navStory">הסיפור</a>
+        <a href="#works" data-i18n="navWorks">העבודות</a>
+        <a href="#prices" data-i18n="navPrices">המחירון</a>
+        <a href="#book" data-i18n="navBook">תור ומיקום</a>
+      </nav>
+      <button type="button" class="lang" id="langBtn">EN</button>
+      <a class="btn btn-s btn-line js-wa" href="#book" id="topCta" data-i18n="book">לקבוע תור</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap cover" aria-labelledby="h1">
+    <p class="mast" lang="en">NEHORAI</p>
+    <div class="rule" lang="en" id="rule"><span>BARBER</span><span class="rule-mid">FADES · LINES · DETAIL</span><span id="ruleCity">[CITY], ISRAEL</span></div>
+    <div class="cover-grid">
+      <div class="cover-copy">
+        <h1 class="h1" id="h1" data-i18n-html="h1">דיוק.<br>יחס אישי.<br>ספר אחד.</h1>
+        <p class="lead" data-i18n="lead">מספרה שכונתית. מי שמתחיל לך את התספורת הוא גם מי שמסיים אותה.</p>
+        <div class="cta">
+          <a class="btn btn-main js-wa" href="#book" id="heroCta">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.1-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>
+            <span data-i18n="ctaWa">לקבוע תור בוואטסאפ</span>
+          </a>
+          <p class="status" id="status" aria-live="polite"></p>
+        </div>
+        <ul class="lines">
+          <li><a href="#story"><span class="n">01</span><span data-i18n="line1">הסיפור — ספר שעובד לבד</span></a></li>
+          <li><a href="#works"><span class="n">02</span><span data-i18n="line2">העבודות — ישר מהכיסא</span></a></li>
+          <li><a href="#prices"><span class="n">03</span><span data-i18n="line3">המחירון — מה עולה כמה</span></a></li>
+        </ul>
+      </div>
+      <figure class="cover-fig">
+        <picture>
+          <source media="(max-width: 899px)" srcset="img/cover-m-800.webp" width="800" height="600">
+          <img src="img/cover-1200.webp" srcset="img/cover-760.webp 760w, img/cover-1200.webp 1200w" sizes="56vw" width="1200" height="1333" fetchpriority="high" decoding="async" alt="ספר מעביר מכונת תספורת בצד הראש של לקוח, על רקע לבן" data-i18n-alt="coverAlt" data-review="coverImg">
+        </picture>
+        <figcaption class="rv-note" data-note="coverImg"></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <nav class="toc" id="toc" aria-labelledby="tocH">
+    <div class="wrap">
+      <p class="eyebrow" id="tocH" data-i18n="tocH">בגיליון הזה</p>
+      <a class="toc-row" href="#story"><span class="toc-n">01</span><span class="toc-t" data-i18n="navStory">הסיפור</span><span class="toc-d" data-i18n="toc1">ספר שכונתי, בלי סניפים ובלי עובדים.</span><span class="toc-a arr" aria-hidden="true"></span></a>
+      <a class="toc-row" href="#works"><span class="toc-n">02</span><span class="toc-t" data-i18n="navWorks">העבודות</span><span class="toc-d" data-i18n="toc2">תספורות אמיתיות מהאינסטגרם.</span><span class="toc-a arr" aria-hidden="true"></span></a>
+      <a class="toc-row" href="#prices"><span class="toc-n">03</span><span class="toc-t" data-i18n="navPrices">המחירון</span><span class="toc-d" data-i18n="toc3">בוחרים שירות, וההודעה בוואטסאפ כבר מוכנה.</span><span class="toc-a arr" aria-hidden="true"></span></a>
+      <a class="toc-row" href="#book"><span class="toc-n">04</span><span class="toc-t" data-i18n="navBook">תור ומיקום</span><span class="toc-d" data-i18n="toc4">כתובת, שעות ואיך מגיעים.</span><span class="toc-a arr" aria-hidden="true"></span></a>
+    </div>
+  </nav>
+
+  <section class="wrap sec" id="story" aria-labelledby="storyH">
+    <div class="sec-top rv"><p class="eyebrow"><span class="n">01</span><span data-i18n="navStory">הסיפור</span></p></div>
+    <h2 class="h2 rv" id="storyH" data-i18n-html="storyH">בלי&nbsp;סניפים. בלי&nbsp;עובדים.<br>בלי פס&nbsp;ייצור.</h2>
+    <div class="story-grid rv">
+      <p data-i18n="story1">אצל נהוראי זה פשוט. הוא שואל מה בא לך, עושה את התספורת, מסדר את הקווים ומראה לך את התוצאה. לא מעבירים אותך מספר לספר, ואף אחד אחר לא מסיים את מה שהוא התחיל.</p>
+      <p class="todo" id="bio" data-review="bio"></p>
+      <p data-i18n="story3">זה עניין של מכונה ומילימטרים. הוא עובד בשלבים, עד שהמעבר בין העור לשיער יוצא חלק. בסוף מסתכלים יחד במראה ובודקים שזה בדיוק מה שרצית.</p>
+      <figure class="fig">
+        <img src="img/tools-900.webp" srcset="img/tools-560.webp 560w, img/tools-900.webp 900w" sizes="(max-width: 699px) 100vw, (max-width: 1099px) 46vw, 26vw" width="900" height="1125" loading="lazy" decoding="async" alt="מכונות תספורת, טרימר ומסרקים מסודרים בשורות על רקע לבן" data-i18n-alt="toolsAlt">
+        <figcaption class="cap"><span class="n">01</span><span data-i18n="toolsCap">מכונה, טרימר, מסרקים.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="works" aria-labelledby="worksH">
+    <div class="sec-top rv">
+      <p class="eyebrow"><span class="n">02</span><span data-i18n="navWorks">העבודות</span></p>
+      <a class="ul" id="igLink" href="#book"><span data-i18n="worksIg">עוד באינסטגרם</span> <span class="arr" aria-hidden="true"></span></a>
+    </div>
+    <h2 class="h2 rv" id="worksH" data-i18n="worksH">רק עבודות אמיתיות.</h2>
+    <div class="works-grid rv" id="worksGrid" data-review="works"></div>
+    <p class="rv-note" data-note="works"></p>
+  </section>
+
+  <section class="wrap sec" id="prices" aria-labelledby="pricesH">
+    <figure class="strip rv"><img src="img/combs-1600.webp" srcset="img/combs-800.webp 800w, img/combs-1600.webp 1600w" sizes="100vw" width="1600" height="552" loading="lazy" decoding="async" alt=""></figure>
+    <div class="sec-top rv"><p class="eyebrow"><span class="n">03</span><span data-i18n="navPrices">המחירון</span></p></div>
+    <h2 class="h2 rv" id="pricesH" data-i18n="pricesH">כמה זה עולה?</h2>
+    <div class="rv">
+      <div class="prow head" aria-hidden="true"><span data-i18n="thService">שירות</span><span data-i18n="thTime">משך</span><span data-i18n="thPrice">מחיר</span><span></span></div>
+      <ul class="ptable" id="priceList" data-review="services"></ul>
+      <div class="pnotes"><p id="priceTap"></p><p id="priceNote"></p></div>
+    </div>
+  </section>
+
+  <section class="book" id="book" aria-labelledby="bookH">
+    <div class="wrap book-grid">
+      <div class="rv">
+        <p class="eyebrow"><span class="n">04</span><span data-i18n="navBook">תור ומיקום</span></p>
+        <h2 class="h-book" id="bookH" data-i18n="bookH">הכיסא מחכה&nbsp;לך.</h2>
+        <p class="book-p"><span data-i18n="bookP" data-review="flow">שולחים הודעה בוואטסאפ, ונהוראי חוזר אליך עם תור פנוי.</span></p>
+        <a class="btn btn-main js-wa" href="#book" id="bookCta">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.1-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          <span data-i18n="ctaMsg">לשלוח הודעה בוואטסאפ</span>
+        </a>
+        <div class="info">
+          <div><p class="lbl" data-i18n="lblAddress">כתובת</p><div id="whereBox"></div></div>
+          <div><p class="lbl" data-i18n="lblHours">שעות פתיחה</p><div id="whenBox"></div></div>
+          <div><p class="lbl" data-i18n="lblIg">אינסטגרם</p><div id="igBox"></div></div>
+          <div id="googleCell"><p class="lbl" data-i18n="lblGoogle">ביקורות בגוגל</p><div id="googleBox"></div></div>
+        </div>
+      </div>
+      <figure class="book-fig rv">
+        <img src="img/chair-900.webp" srcset="img/chair-560.webp 560w, img/chair-900.webp 900w" sizes="(max-width: 899px) 100vw, 38vw" width="900" height="1125" loading="lazy" decoding="async" alt="כיסא מספרה שחור בסטודיו" data-i18n-alt="chairAlt" data-review="chairImg">
+        <figcaption class="rv-note" data-note="chairImg"></figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap ftr">
+  <span class="wm-s" lang="en">NEHORAI</span>
+  <span id="footTxt">נהוראי אמזלג · מספרה</span>
+  <button type="button" id="langBtn2">English</button>
+</footer>
+
+<dialog class="lb" id="lb"><button type="button" id="lbClose" aria-label="סגירה">×</button><img id="lbImg" alt=""></dialog>
+
+<div class="rvp" id="rvp" lang="pt-BR" hidden>
+  <button type="button" id="rvPrev" aria-label="Item anterior">‹</button>
+  <button type="button" class="rvp-main" id="rvNext"><b id="rvCount">Revisão</b><span id="rvMsg"></span></button>
+  <button type="button" class="rvp-off" id="rvToggle">ocultar</button>
+</div>
+
+<script>
+/* ==========================================================================
+   CONFIG — DADOS DO NEHORAI (preencher aqui; o resto do site se ajusta sozinho)
+   Tudo que estiver vazio aparece como [marcador]. Nada aqui foi inventado.
+   review: true  -> mostra as marcações amarelas para o Thomas revisar.
+                    Publicado com review: false; para ver as marcações, abrir com ?review=1
+   ========================================================================== */
+const CONFIG = {
+  review: false,                // true = marcações amarelas para revisar. Também dá para ver com ?review=1 no endereço
+  whatsapp: "",                 // só números, com 972 e sem o 0 inicial. Ex.: "9725XXXXXXXX"
+  instagram: "",                // usuário sem @. Ex.: "nehorai.barber"
+  city:    { he: "", en: "" },  // Ex.: { he: "אשדוד", en: "Ashdod" }
+  address: { he: "", en: "" },  // rua e número
+  // Horário por dia (hora de Israel). null = fechado. Ex.:
+  // hours: { sun:["10:00","20:00"], mon:["10:00","20:00"], tue:["10:00","20:00"],
+  //          wed:["10:00","20:00"], thu:["10:00","21:00"], fri:["09:00","14:00"], sat:null },
+  hours: null,
+  // ATENÇÃO: lista genérica, ainda NÃO confirmada com o Nehorai. Trocar pelos serviços reais
+  // e marcar confirmed: true. minutes e price em números (₪). null = ainda não informado.
+  services: [
+    { he: "תספורת",        en: "Haircut",         minutes: null, price: null, confirmed: false },
+    { he: "תספורת + זקן",  en: "Haircut + beard", minutes: null, price: null, confirmed: false },
+    { he: "עיצוב זקן",     en: "Beard trim",      minutes: null, price: null, confirmed: false },
+    { he: "תספורת ילדים",  en: "Kids' haircut",   minutes: null, price: null, confirmed: false }
+  ],
+  // Fotos REAIS dos cortes (do Instagram dele). Ex.: { src:"img/works/01.webp", alt:{ he:"פייד נמוך", en:"Low fade" } }
+  works: [],
+  bio: { he: "", en: "" },      // 2–3 frases escritas com ele
+  google: { rating: null, reviews: null, url: "" }, // nota real do Perfil da Empresa no Google
+  siteUrl: "https://chaimovitz.github.io/nehorai-site"  // domínio final (para os dados do Google). Ex.: "https://nehorai.co.il"
+};
+
+/* Notas de revisão (aparecem só no modo revisão, em português, para o Thomas) */
+const REVIEW = {
+  city:     "Cidade da barbearia: preencher CONFIG.city (aparece no topo, nesta faixa e no rodapé).",
+  coverImg: "Foto de clima gerada por IA e mostra um corte sendo feito. Trocar por uma foto real do Nehorai antes de publicar.",
+  status:   "Horário desconhecido: preencher CONFIG.hours para mostrar \"aberto agora / abre às…\".",
+  wa:       "WhatsApp vazio (CONFIG.whatsapp): os botões abrem o WhatsApp sem destinatário.",
+  bio:      "Parágrafo sobre o Nehorai: escrever com ele (como começou, o que mais gosta, por que os clientes voltam). Nada foi inventado.",
+  works:    "Fotos reais dos cortes: precisam vir do Nehorai ou do Instagram dele (CONFIG.works). Nenhuma foto de IA aqui.",
+  services: "Serviços genéricos, NÃO confirmados: nomes, tempos e preços precisam vir do Nehorai (CONFIG.services).",
+  flow:     "Confirmar o fluxo: o agendamento é mesmo por mensagem no WhatsApp, ou ele usa um app (EasyTor, Point)?",
+  address:  "Endereço: preencher CONFIG.address e CONFIG.city (ativa os links do Waze e do Google Maps).",
+  hours:    "Dias e horários de funcionamento: preencher CONFIG.hours.",
+  ig:       "Instagram: preencher CONFIG.instagram.",
+  google:   "Nota do Google: usar só a nota real (CONFIG.google). Se não houver perfil, este bloco some sozinho quando review = false.",
+  chairImg: "Foto de clima gerada por IA. Ideal trocar pela cadeira real da barbearia."
+};
+
+const I18N = {
+  he: {
+    docTitle: "נהוראי אמזלג · מספרה",
+    metaDesc: "מספרה שכונתית עם ספר אחד. פייד וקווים מדויקים. קובעים תור בוואטסאפ.",
+    skip: "דילוג לתוכן", navAria: "ניווט ראשי",
+    navStory: "הסיפור", navWorks: "העבודות", navPrices: "המחירון", navBook: "תור ומיקום", book: "לקבוע תור",
+    langBtn: "EN", langAria: "Switch to English", langFoot: "English",
+    issue: "גיליון 01", phCity: "[עיר]",
+    h1: "דיוק.<br>יחס אישי.<br>ספר אחד.",
+    lead: "מספרה שכונתית. מי שמתחיל לך את התספורת הוא גם מי שמסיים אותה.",
+    ctaWa: "לקבוע תור בוואטסאפ", ctaMsg: "לשלוח הודעה בוואטסאפ",
+    line1: "הסיפור — ספר שעובד לבד", line2: "העבודות — ישר מהכיסא", line3: "המחירון — מה עולה כמה",
+    coverAlt: "ספר מעביר מכונת תספורת בצד הראש של לקוח, על רקע לבן",
+    tocH: "בגיליון הזה",
+    toc1: "ספר שכונתי, בלי סניפים ובלי עובדים.", toc2: "תספורות אמיתיות מהאינסטגרם.", toc3: "בוחרים שירות, וההודעה בוואטסאפ כבר מוכנה.", toc4: "כתובת, שעות ואיך מגיעים.",
+    storyH: "בלי\u00a0סניפים. בלי\u00a0עובדים.<br>בלי פס\u00a0ייצור.",
+    story1: "אצל נהוראי זה פשוט. הוא שואל מה בא לך, עושה את התספורת, מסדר את הקווים ומראה לך את התוצאה. לא מעבירים אותך מספר לספר, ואף אחד אחר לא מסיים את מה שהוא התחיל.",
+    phBio: "[פסקה על נהוראי — לכתוב איתו: איך הוא התחיל, מה הוא הכי אוהב בעבודה ולמה לקוחות חוזרים אליו.]",
+    story3: "זה עניין של מכונה ומילימטרים. הוא עובד בשלבים, עד שהמעבר בין העור לשיער יוצא חלק. בסוף מסתכלים יחד במראה ובודקים שזה בדיוק מה שרצית.",
+    toolsAlt: "מכונות תספורת, טרימר ומסרקים מסודרים בשורות על רקע לבן", toolsCap: "מכונה, טרימר, מסרקים.",
+    worksH: "רק עבודות אמיתיות.", worksIg: "עוד באינסטגרם",
+    phWork: "[צילום אמיתי {n}]", phWorkSub: "מהאינסטגרם של נהוראי", workOpen: "הגדלת התמונה",
+    pricesH: "כמה זה עולה?", thService: "שירות", thTime: "משך", thPrice: "מחיר",
+    min: "דק׳", phMin: "[— דק׳]", phPrice: "[— ₪]", bookRow: "לקבוע תור", bookRowAria: "לקבוע תור ל{s} בוואטסאפ", srTime: "משך:", srPrice: "מחיר:",
+    pricesTap: "לוחצים על \"לקבוע תור\", ונפתחת הודעה מוכנה בוואטסאפ עם השירות שבחרת.",
+    phPrices: "[שירותים, זמנים ומחירים — לאשר עם נהוראי]",
+    bookH: "הכיסא מחכה\u00a0לך.", bookP: "שולחים הודעה בוואטסאפ, ונהוראי חוזר אליך עם תור פנוי.",
+    lblAddress: "כתובת", lblHours: "שעות פתיחה", lblIg: "אינסטגרם", lblGoogle: "ביקורות בגוגל",
+    phAddress: "[רחוב ומספר]", phHours: "[ימים ושעות פתיחה]", phIg: "@[instagram]",
+    waze: "לנווט עם Waze", gmaps: "לפתוח ב־Google Maps",
+    days: ["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"], closed: "סגור",
+    stOpen: "פתוח עכשיו · עד {t}", stToday: "נפתח היום ב־{t}", stTomorrow: "סגור עכשיו · נפתח מחר ב־{t}", stDay: "סגור עכשיו · נפתח ביום {d} ב־{t}",
+    phStatus: "[פתוח היום עד —:—]",
+    ratingTxt: "★ {r} · {n} ביקורות", phRating: "★ [0.0] · [000] ביקורות",
+    chairAlt: "כיסא מספרה שחור בסטודיו",
+    waMsg: "היי נהוראי, הגעתי מהאתר. אפשר לקבוע תור?", waMsgSvc: "היי נהוראי, הגעתי מהאתר. אפשר לקבוע תור ל{s}?",
+    foot: "נהוראי אמזלג · מספרה", close: "סגירה"
+  },
+  en: {
+    docTitle: "Nehorai Amzalag · Barber",
+    metaDesc: "A neighborhood barbershop with one barber. Fades and precise lines. Book on WhatsApp.",
+    skip: "Skip to content", navAria: "Main navigation",
+    navStory: "Story", navWorks: "Work", navPrices: "Prices", navBook: "Book & visit", book: "Book",
+    langBtn: "עב׳", langAria: "מעבר לעברית", langFoot: "עברית",
+    issue: "Issue 01", phCity: "[City]",
+    h1: "Precision.<br>Care.<br>One barber.",
+    lead: "A neighborhood barbershop. The person who starts your cut is the one who finishes it.",
+    ctaWa: "Book on WhatsApp", ctaMsg: "Message on WhatsApp",
+    line1: "The story — a barber who works alone", line2: "The work — straight from the chair", line3: "Prices — what it costs",
+    coverAlt: "A barber running a clipper along the side of a client's head, on a white background",
+    tocH: "In this issue",
+    toc1: "A neighborhood barber. No branches, no staff.", toc2: "Real haircuts, from Instagram.", toc3: "Pick a service and the WhatsApp message is ready.", toc4: "Address, hours and how to get here.",
+    storyH: "No\u00a0branches. No\u00a0staff.<br>No assembly\u00a0line.",
+    story1: "At Nehorai's it's simple. He asks what you'd like, does the cut, sharpens the lines and shows you the result. Nobody passes you on to another barber, and nobody else finishes what he started.",
+    phBio: "[A paragraph about Nehorai — write it with him: how he started, what he loves most about the work, why clients come back.]",
+    story3: "It's all clippers and millimeters. He works in stages until the line between skin and hair blends smoothly. Then you check the mirror together, to make sure it's exactly what you wanted.",
+    toolsAlt: "Clippers, a trimmer and guards laid out in rows on a white background", toolsCap: "Clipper, trimmer, guards.",
+    worksH: "Only real work.", worksIg: "More on Instagram",
+    phWork: "[Real photo {n}]", phWorkSub: "from Nehorai's Instagram", workOpen: "Enlarge photo",
+    pricesH: "What does it cost?", thService: "Service", thTime: "Duration", thPrice: "Price",
+    min: "min", phMin: "[— min]", phPrice: "[— ₪]", bookRow: "Book", bookRowAria: "Book a {s} on WhatsApp", srTime: "Duration:", srPrice: "Price:",
+    pricesTap: "Tap “Book” and a WhatsApp message opens with the service you picked.",
+    phPrices: "[Services, times and prices — confirm with Nehorai]",
+    bookH: "Your chair is waiting.", bookP: "Send a WhatsApp message and Nehorai gets back to you with an open slot.",
+    lblAddress: "Address", lblHours: "Opening hours", lblIg: "Instagram", lblGoogle: "Google reviews",
+    phAddress: "[Street & number]", phHours: "[Opening days & hours]", phIg: "@[instagram]",
+    waze: "Navigate with Waze", gmaps: "Open in Google Maps",
+    days: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], closed: "Closed",
+    stOpen: "Open now · until {t}", stToday: "Opens today at {t}", stTomorrow: "Closed now · opens tomorrow at {t}", stDay: "Closed now · opens {d} at {t}",
+    phStatus: "[Open today until —:—]",
+    ratingTxt: "★ {r} · {n} reviews", phRating: "★ [0.0] · [000] reviews",
+    chairAlt: "A black barber chair in a studio",
+    waMsg: "Hi Nehorai, I found you through the website. Can I book an appointment?", waMsgSvc: "Hi Nehorai, I found you through the website. Can I book a {s}?",
+    foot: "Nehorai Amzalag · Barber", close: "Close"
+  }
+};
+
+(function () {
+  const DAYS = ["sun","mon","tue","wed","thu","fri","sat"];
+  const ICON_WA = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.1-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>';
+  const ICON_CLOCK = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => (o[k] ?? ""));
+  const ph = (txt) => `<span class="ph">${esc(txt)}</span>`;
+  const qs = new URLSearchParams(location.search);
+  let lang = "he";
+  try { const q = qs.get("lang"); lang = (q === "en" || q === "he") ? q : (localStorage.getItem("nh-lang") || "he"); } catch (e) {}
+  if (!I18N[lang]) lang = "he";
+  let review = CONFIG.review;
+  if (qs.get("review") === "0") review = false;
+  if (qs.get("review") === "1") review = true;
+
+  const t = (k) => I18N[lang][k];
+  const pick = (o) => (o && (o[lang] || "")) || "";
+  const flag = (el, key, on) => { if (!el) return; if (on) el.setAttribute("data-review", key); else el.removeAttribute("data-review"); };
+
+  function waUrl(service) {
+    const msg = service ? fill(t("waMsgSvc"), { s: lang === "en" ? service.toLowerCase() : service }) : t("waMsg");
+    const num = String(CONFIG.whatsapp || "").replace(/\D/g, "");
+    return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+  }
+
+  function israelNow() {
+    const parts = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jerusalem", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+    const get = (type) => (parts.find((p) => p.type === type) || {}).value;
+    return { day: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(get("weekday")), mins: parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10) };
+  }
+  const toMin = (hm) => { const [h, m] = hm.split(":").map(Number); return h * 60 + m; };
+
+  function statusHtml() {
+    const H = CONFIG.hours;
+    if (!H) return { open: false, html: `<span class="dot"></span>${ph(t("phStatus"))}` };
+    const { day, mins } = israelNow(), today = H[DAYS[day]];
+    const ltr = (s) => `<span dir="ltr">${esc(s)}</span>`;
+    if (today && mins >= toMin(today[0]) && mins < toMin(today[1])) return { open: true, html: `<span class="dot"></span>${fill(esc(t("stOpen")), { t: ltr(today[1]) })}` };
+    if (today && mins < toMin(today[0])) return { open: false, html: `<span class="dot"></span>${fill(esc(t("stToday")), { t: ltr(today[0]) })}` };
+    for (let i = 1; i <= 7; i++) {
+      const d = (day + i) % 7, h = H[DAYS[d]];
+      if (h) return { open: false, html: `<span class="dot"></span>${fill(esc(i === 1 ? t("stTomorrow") : t("stDay")), { d: esc(t("days")[d]), t: ltr(h[0]) })}` };
+    }
+    return { open: false, html: "" };
+  }
+
+  function render() {
+    const html = document.documentElement;
+    html.lang = lang; html.dir = lang === "he" ? "rtl" : "ltr";
+    document.title = t("docTitle");
+    const md = $('meta[name="description"]'); if (md) md.setAttribute("content", t("metaDesc"));
+
+    $$("[data-i18n]").forEach((el) => { const v = t(el.dataset.i18n); if (v != null) el.textContent = v; });
+    $$("[data-i18n-html]").forEach((el) => { const v = t(el.dataset.i18nHtml); if (v != null) el.innerHTML = v; });
+    $$("[data-i18n-alt]").forEach((el) => { const v = t(el.dataset.i18nAlt); if (v != null) el.alt = v; });
+    $$("[data-i18n-aria]").forEach((el) => { const v = t(el.dataset.i18nAria); if (v != null) el.setAttribute("aria-label", v); });
+
+    const lb = $("#langBtn"); lb.textContent = t("langBtn"); lb.setAttribute("aria-label", t("langAria")); lb.lang = lang === "he" ? "en" : "he";
+    $("#langBtn2").textContent = t("langFoot"); $("#langBtn2").lang = lang === "he" ? "en" : "he";
+    $("#lbClose").setAttribute("aria-label", t("close"));
+
+    const year = new Date().getFullYear();
+    const city = pick(CONFIG.city), cityEn = CONFIG.city.en || CONFIG.city.he;
+    const cityH = city ? esc(city) : ph(t("phCity"));
+    $("#issue").innerHTML = `${esc(t("issue"))} · ${cityH} · ${year}`;
+    $("#ruleCity").innerHTML = (cityEn ? esc(cityEn.toUpperCase()) : ph("[CITY]")) + ", ISRAEL";
+    flag($("#ruleCity"), "city", !cityEn);
+    $("#footTxt").innerHTML = `${esc(t("foot"))} · ${cityH} · ${year}`;
+
+    $$(".js-wa").forEach((a) => { a.href = waUrl(); a.target = "_blank"; a.rel = "noopener"; });
+    flag($("#bookCta"), "wa", !CONFIG.whatsapp);
+
+    const st = statusHtml(), se = $("#status");
+    se.innerHTML = st.html; se.classList.toggle("open", st.open); se.hidden = !st.html;
+    flag(se, "status", !CONFIG.hours);
+
+    // story: bio
+    const bio = pick(CONFIG.bio), bioEl = $("#bio");
+    bioEl.innerHTML = bio ? esc(bio) : esc(t("phBio"));
+    bioEl.classList.toggle("todo", !bio); flag(bioEl, "bio", !bio);
+
+    // prices
+    let missing = false;
+    $("#priceList").innerHTML = CONFIG.services.map((s) => {
+      const name = s[lang] || s.he;
+      if (!s.confirmed || !s.minutes || !s.price) missing = true;
+      const fld = (txt) => `<span class="fld">${esc(txt)}</span>`;
+      const time = s.minutes ? `<span>${esc(s.minutes)} ${esc(t("min"))}</span>` : fld(t("phMin"));
+      const price = s.price ? `<span dir="ltr">₪${esc(s.price)}</span>` : fld(t("phPrice"));
+      return `<li class="prow"><span class="p-name">${esc(name)}</span>` +
+        `<span class="p-time">${ICON_CLOCK}<span class="sr">${esc(t("srTime"))} </span>${time}</span>` +
+        `<span class="p-price"><span class="sr">${esc(t("srPrice"))} </span>${price}</span>` +
+        `<a class="p-book btn btn-s btn-book" href="${esc(waUrl(name))}" target="_blank" rel="noopener" aria-label="${esc(fill(t("bookRowAria"), { s: name }))}"><span class="ic">${ICON_WA}</span><span class="tx">${esc(t("bookRow"))}</span></a></li>`;
+    }).join("");
+    $("#priceTap").textContent = t("pricesTap");
+    $("#priceNote").innerHTML = missing ? ph(t("phPrices")) : "";
+    $("#priceNote").hidden = !missing;
+    flag($("#priceList"), "services", CONFIG.services.some((s) => !s.confirmed));
+
+    // works
+    const grid = $("#worksGrid");
+    if (CONFIG.works.length) {
+      grid.innerHTML = CONFIG.works.map((w) => `<button class="tile-btn" type="button" data-src="${esc(w.src)}" aria-label="${esc(t("workOpen"))}"><img src="${esc(w.src)}" alt="${esc(pick(w.alt))}" loading="lazy" decoding="async" width="600" height="600"></button>`).join("");
+    } else {
+      grid.innerHTML = Array.from({ length: 5 }, (_, i) => `<div class="tile"><b>${esc(fill(t("phWork"), { n: String(i + 1).padStart(2, "0") }))}</b><span>${esc(t("phWorkSub"))}</span></div>`).join("");
+    }
+    flag(grid, "works", !CONFIG.works.length);
+
+    // where / when / instagram / google
+    const addr = pick(CONFIG.address);
+    const q = encodeURIComponent([addr, city].filter(Boolean).join(", "));
+    const where = $("#whereBox");
+    where.innerHTML = `<p>${addr ? esc(addr) : ph(t("phAddress"))}, ${cityH}</p>` +
+      (addr && city ? `<p class="links"><a class="btn btn-s btn-line" href="https://waze.com/ul?q=${q}&navigate=yes" target="_blank" rel="noopener">${esc(t("waze"))} <span class="arr" aria-hidden="true"></span></a><a class="btn btn-s btn-line" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${esc(t("gmaps"))} <span class="arr" aria-hidden="true"></span></a></p>` : "");
+    flag(where, "address", !(addr && city));
+    const when = $("#whenBox");
+    if (CONFIG.hours) {
+      const today = israelNow().day;
+      when.innerHTML = `<ul class="hours">` + DAYS.map((d, i) => {
+        const h = CONFIG.hours[d];
+        return `<li class="${i === today ? "today" : ""}"><span>${esc(t("days")[i])}</span><span dir="ltr">${h ? esc(h[0] + "–" + h[1]) : esc(t("closed"))}</span></li>`;
+      }).join("") + `</ul>`;
+    } else when.innerHTML = `<p>${ph(t("phHours"))}</p>`;
+    flag(when, "hours", !CONFIG.hours);
+    const ig = String(CONFIG.instagram || "").replace(/^@/, ""), igBox = $("#igBox");
+    igBox.innerHTML = ig ? `<a href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener" dir="ltr">@${esc(ig)}</a>` : `<p><span dir="ltr">${ph(t("phIg"))}</span></p>`;
+    flag(igBox, "ig", !ig);
+    const igL = $("#igLink");
+    if (ig) { igL.href = `https://instagram.com/${ig}`; igL.target = "_blank"; igL.rel = "noopener"; } else { igL.href = "#book"; igL.removeAttribute("target"); }
+    const g = CONFIG.google, gBox = $("#googleBox"), hasG = !!(g.rating && g.reviews);
+    const gTxt = hasG ? esc(fill(t("ratingTxt"), { r: g.rating, n: g.reviews })) : ph(t("phRating"));
+    gBox.innerHTML = `<p>${hasG && g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${gTxt}</a>` : gTxt}</p>`;
+    $("#googleCell").hidden = !hasG && !review;
+    flag(gBox, "google", !hasG);
+
+    setupReview();
+  }
+
+  /* ---------- review mode ---------- */
+  let rvItems = [], rvIdx = -1;
+  function setupReview() {
+    const html = document.documentElement, panel = $("#rvp");
+    html.classList.toggle("review", review);
+    $$("[data-review]").forEach((el) => { const n = REVIEW[el.dataset.review]; if (n) { if (review) el.title = n; else el.removeAttribute("title"); } });
+    $$(".rv-note").forEach((el) => { el.textContent = REVIEW[el.dataset.note] || ""; });
+    if (!CONFIG.review && qs.get("review") !== "1") { panel.hidden = true; return; }
+    panel.hidden = false;
+    rvItems = $$("[data-review]").filter((el) => REVIEW[el.dataset.review] && el.getClientRects().length);
+    rvIdx = -1;
+    $("#rvToggle").textContent = review ? "ocultar" : "mostrar";
+    $("#rvCount").textContent = review ? `Revisão · ${rvItems.length} pontos` : "Revisão oculta";
+    $("#rvMsg").textContent = review ? "Marcados em amarelo. Clique para ir ao próximo." : "Clique em mostrar para ver as marcações.";
+  }
+  function go(step) {
+    if (!review || !rvItems.length) return;
+    $$(".rv-focus").forEach((el) => el.classList.remove("rv-focus"));
+    rvIdx = (rvIdx + step + rvItems.length) % rvItems.length;
+    const el = rvItems[rvIdx];
+    el.classList.add("rv-focus"); $("#rvp").classList.add("active");
+    el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    $("#rvCount").textContent = `Revisão · ${rvIdx + 1}/${rvItems.length}`;
+    $("#rvMsg").textContent = REVIEW[el.dataset.review];
+  }
+  $("#rvNext").addEventListener("click", () => go(1));
+  $("#rvPrev").addEventListener("click", () => go(-1));
+  $("#rvToggle").addEventListener("click", () => { review = !review; $$(".rv-focus").forEach((el) => el.classList.remove("rv-focus")); render(); });
+
+  function jsonLd() {
+    const city = CONFIG.city.en || CONFIG.city.he, addr = CONFIG.address.he || CONFIG.address.en;
+    if (!city || !addr) return;
+    const data = { "@context": "https://schema.org", "@type": "BarberShop", name: "Nehorai Amzalag Barber",
+      address: { "@type": "PostalAddress", streetAddress: addr, addressLocality: city, addressCountry: "IL" } };
+    if (CONFIG.siteUrl) { data.url = CONFIG.siteUrl; data.image = CONFIG.siteUrl.replace(/\/$/, "") + "/img/og.jpg"; }
+    if (CONFIG.whatsapp) data.telephone = "+" + String(CONFIG.whatsapp).replace(/\D/g, "");
+    if (CONFIG.instagram) data.sameAs = ["https://instagram.com/" + CONFIG.instagram.replace(/^@/, "")];
+    if (CONFIG.hours) data.openingHoursSpecification = DAYS.map((d, i) => CONFIG.hours[d] && ({ "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][i], opens: CONFIG.hours[d][0], closes: CONFIG.hours[d][1] })).filter(Boolean);
+    const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(data); document.head.appendChild(s);
+  }
+
+  function setLang(l) { lang = l; try { localStorage.setItem("nh-lang", l); } catch (e) {} render(); }
+  $("#langBtn").addEventListener("click", () => setLang(lang === "he" ? "en" : "he"));
+  $("#langBtn2").addEventListener("click", () => { setLang(lang === "he" ? "en" : "he"); window.scrollTo({ top: 0 }); });
+
+  const dlg = $("#lb");
+  $("#worksGrid").addEventListener("click", (e) => {
+    const b = e.target.closest(".tile-btn"); if (!b || !dlg.showModal) return;
+    const img = b.querySelector("img"); $("#lbImg").src = b.dataset.src; $("#lbImg").alt = img ? img.alt : ""; dlg.showModal();
+  });
+  $("#lbClose").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+
+  render(); jsonLd();
+  setInterval(() => { const st = statusHtml(), se = $("#status"); se.innerHTML = st.html; se.classList.toggle("open", st.open); }, 60000);
+
+  // reveal on scroll
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rv = $$(".rv");
+  if (!reduce && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -10% 0px", threshold: 0.06 });
+    rv.forEach((el) => io.observe(el));
+  } else rv.forEach((el) => el.classList.add("in"));
+
+  // header: swap the issue line for the small wordmark once the masthead has scrolled away
+  const top = $("#top"), mast = $(".mast");
+  let ticking = false;
+  function onScroll() { top.classList.toggle("scrolled", mast.getBoundingClientRect().bottom < 40); ticking = false; }
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  // header button: outline while a main booking button is on screen, mint when none is (one main button in view)
+  const topCta = $("#topCta"), seen = new Set();
+  if ("IntersectionObserver" in window) {
+    const io2 = new IntersectionObserver((ents) => {
+      ents.forEach((en) => { if (en.isIntersecting) seen.add(en.target); else seen.delete(en.target); });
+      const main = seen.size === 0;
+      topCta.classList.toggle("btn-main", main); topCta.classList.toggle("btn-line", !main);
+    }, { rootMargin: "-60px 0px 0px 0px" });
+    [$("#heroCta"), $("#bookCta")].forEach((el) => io2.observe(el));
+  }
+})();
+</script>
+</body>
+</html>
