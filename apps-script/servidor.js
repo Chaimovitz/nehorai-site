@@ -112,7 +112,12 @@ function doPost(e) {
   }
   try { return json_(NHAgenda.handle(STORE, action, b)); }
   catch (x) { return json_({ ok: false, error: "server" }); }
-  finally { if (lock) lock.releaseLock(); }
+  finally {
+    if (lock) {
+      SpreadsheetApp.flush();   // grava na planilha ANTES de soltar a trava: o próximo pedido já vê este horário ocupado
+      lock.releaseLock();
+    }
+  }
 }
 
 /* Rodar uma vez pelo editor (▶ Executar) para autorizar a planilha e o e-mail. */

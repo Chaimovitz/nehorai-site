@@ -7,7 +7,7 @@ O site é estático (GitHub Pages) e não guarda dados sozinho. Os horários mar
 
 ## Passo a passo
 
-1. Em [sheets.new](https://sheets.new), crie uma planilha em branco com o nome **Agenda Nehorai**.
+1. Em [sheets.new](https://sheets.new), crie uma planilha em branco com o nome **Agenda Amzaleg Barbershop**.
 2. No menu, abra **Extensões → Apps Script**.
 3. Apague o que estiver no editor, cole o conteúdo inteiro de [`Code.gs`](Code.gs) e clique em **Salvar** (ícone de disquete).
 4. Na barra lateral, abra **Configurações do projeto** (ícone de engrenagem). Em **Propriedades do script**, crie:
