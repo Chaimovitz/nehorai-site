@@ -80,12 +80,13 @@ var STORE = {
   notify: function (rec) {
     var to = props_().getProperty("NOTIFY_EMAIL");
     if (!to) return;
-    MailApp.sendEmail(to, "תור חדש · " + rec.date + " · " + rec.time,
+    var dm = rec.date.slice(8, 10) + "/" + rec.date.slice(5, 7);
+    MailApp.sendEmail(to, "תור חדש: " + rec.name + " · " + dm + " · " + rec.time,
       "נקבע תור חדש באתר.\n\n" +
       "שם: " + rec.name + "\n" +
       "טלפון: " + rec.phone + "\n" +
       "שירות: " + rec.service + " (" + rec.minutes + " דק׳)\n" +
-      "תאריך: " + rec.date + "\n" +
+      "תאריך: " + dm + "/" + rec.date.slice(0, 4) + "\n" +
       "שעה: " + rec.time + "\n" +
       (rec.note ? "הערה: " + rec.note + "\n" : ""));
   }
