@@ -147,6 +147,9 @@ var NHAgenda = (function () {
       if (name.length < 2) return err("name");
       if (!phone) return err("phone");
       var all = store.listBookings();
+      // o mesmo pedido enviado de novo (internet caiu na resposta): devolve o horário que já existe, sem duplicar
+      var same = confirmed(all).filter(function (x) { return x.phone === phone && x.date === b.date && x.time === b.time && x.serviceId === svc.id; })[0];
+      if (same) return { ok: true, booking: { id: same.id, date: same.date, time: same.time, minutes: same.minutes, serviceId: same.serviceId } };
       if (freeSlots(s, confirmed(all), b.date, svc.minutes, now).indexOf(b.time) < 0) return err("taken");
       var mine = confirmed(all).filter(function (x) { return x.phone === phone && x.date >= now.date; }).length;
       if (mine >= 2) return err("limit");

@@ -1,4 +1,4 @@
-# Nehorai Amzalag — site (prévia)
+# Amzaleg Barbershop — site (prévia)
 
 Landing page estática para a barbearia do Nehorai, em hebraico (da direita para a esquerda) com versão em inglês. É um HTML único, com CSS e JS dentro dele, sem build: as imagens ficam em `img/`.
 
