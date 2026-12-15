@@ -287,11 +287,97 @@ html.review .rv-focus{outline:3px solid #D9A400!important;outline-offset:6px!imp
 .rvp .rvp-main span{max-width:300px;white-space:normal}
 .rvp .rvp-off{color:#bbb;font-size:12px}
 @media (max-width:599px){.rvp{top:68px;bottom:auto;left:10px;max-width:calc(100vw - 20px);font-size:12px}.rvp button{padding:8px 10px}.rvp .rvp-main span{display:none}.rvp.active .rvp-main span{display:block}}
+
+/* ---------- agendamento (painel lateral) ---------- */
+.demo-bar{margin:0;padding:8px var(--pad);background:#FFF6CC;border-bottom:1px dashed #B59A2A;color:#5A4A00;font-size:13px;line-height:1.45;text-align:center}
+html.bk-lock{overflow:hidden}
+.book-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.bk{position:fixed;inset:0;inset-inline-start:auto;width:min(600px,100vw);height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-inline-start:1.5px solid var(--ink);background:var(--paper);color:var(--ink);overflow:hidden}
+.bk[open]{display:flex;flex-direction:column}
+.bk::backdrop{background:rgba(18,18,18,.5)}
+@media (prefers-reduced-motion:no-preference){.bk[open]{animation:bkIn .4s var(--ease)}html[dir="ltr"] .bk[open]{animation-name:bkInL}}
+@keyframes bkIn{from{opacity:0;translate:-40px 0}}
+@keyframes bkInL{from{opacity:0;translate:40px 0}}
+.bk-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding-inline:clamp(20px,4vw,40px);border-bottom:1px solid var(--ink)}
+.bk-h{font-weight:800;font-size:19px;margin:0}
+.bk-x{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1.5px solid var(--ink);background:none;font-size:26px;line-height:1;cursor:pointer;transition:background-color .2s}
+.bk-x:hover{background:var(--mint)}
+.bk-steps{flex:none;display:flex;list-style:none;margin:0;padding:0 clamp(20px,4vw,40px);border-bottom:1px solid var(--hair2);font-size:14px}
+.bk-steps li{flex:1;padding:12px 0 10px;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.bk-steps li.on{color:var(--ink);font-weight:600;border-color:var(--mint)}
+.bk-steps li.ok{color:var(--ink2)}
+.bk-steps .n{font-family:var(--f-mono);font-size:12px;margin-inline-end:8px;color:var(--teal)}
+.bk-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:28px clamp(20px,4vw,40px) 48px}
+.bk-demo{direction:ltr;text-align:left;margin:0 0 22px;padding:10px 14px;border:1px dashed #B59A2A;background:#FFF6CC;color:#5A4A00;font-size:13px;line-height:1.5}
+.bk-q{margin:0 0 20px;font-weight:800;font-stretch:92%;font-size:clamp(26px,3.2vw,34px);line-height:1.1;letter-spacing:-.01em}
+.bk-q:focus{outline:none}
+html[lang="en"] .bk-q{font-stretch:100%;letter-spacing:-.02em}
+.bk-q2{margin:30px 0 12px;font-size:15px;font-weight:700}
+.bk-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.bk-svc{display:grid;grid-template-columns:minmax(0,1fr) auto auto 20px;align-items:center;gap:16px;width:100%;min-height:68px;padding:12px 4px;border:0;border-bottom:1px solid var(--hair2);background:none;text-align:start;cursor:pointer;transition:background-color .2s}
+.bk-svc:hover{background:#F1FBF8}
+.bk-svc .nm{font-size:19px;font-weight:700;line-height:1.25}
+.bk-svc .mt{font-size:15px;color:var(--ink2);white-space:nowrap}
+.bk-svc .pr{font-family:var(--f-wide);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:end}
+.bk-svc .arr{color:var(--teal)}
+.bk-chosen{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 24px;padding:12px 14px;background:#F4F3F0;border-inline-start:3px solid var(--mint);font-size:15px}
+.bk-chosen b{font-weight:700}
+.bk-link{background:none;border:0;padding:4px 0;font:inherit;font-size:14px;font-weight:600;cursor:pointer;border-bottom:2px solid var(--mint);white-space:nowrap;color:inherit;text-decoration:none}
+.bk-days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 10px;margin-inline:-2px;scrollbar-width:thin}
+@media (pointer:coarse){.bk-days{scrollbar-width:none}.bk-days::-webkit-scrollbar{display:none}}
+.bk-day{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:68px;min-height:80px;padding:8px 0;border:1.5px solid var(--ink);background:none;cursor:pointer;scroll-snap-align:start;transition:background-color .2s}
+.bk-day .wd{font-size:13px;font-weight:600}
+.bk-day .dn{font-family:var(--f-wide);font-weight:700;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.bk-day .mo{font-size:12px;color:var(--mute)}
+.bk-day:hover{background:#F1FBF8}
+.bk-day[aria-pressed="true"]{background:var(--mint)}
+.bk-day[aria-pressed="true"] .mo{color:var(--ink)}
+.bk-day:disabled{border-color:var(--hair2);color:#ADA8A1;cursor:default;background:none}
+.bk-day:disabled .dn{text-decoration:line-through;text-decoration-thickness:1px}
+.bk-part{margin:22px 0 10px;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:10px}
+.bk-part::after{content:"";flex:1;border-top:1px solid var(--hair2)}
+.bk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.bk-time{min-height:46px;border:1px solid var(--hair2);background:none;font-family:var(--f-wide);font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;cursor:pointer;direction:ltr;transition:background-color .15s,border-color .15s}
+.bk-time:hover{border-color:var(--ink);background:var(--mint)}
+.bk-msg{margin:8px 0 0;font-size:16px;color:var(--ink2)}
+.bk-sum{margin:0 0 28px;border-top:1px solid var(--ink)}
+.bk-sum div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--hair2);font-size:16px}
+.bk-sum dt{color:var(--mute)}
+.bk-sum dd{margin:0;font-weight:600;text-align:end}
+.bk-fld{margin:0 0 18px}
+.bk-fld label{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+.bk-fld input{display:block;width:100%;height:54px;padding:0 14px;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:#F4F3F0;color:var(--ink);font:inherit;font-size:18px}
+.bk-fld input:focus{outline:none;background:#EEF9F5;border-bottom-color:var(--teal);box-shadow:inset 0 -2px 0 var(--teal)}
+.bk-fld input[aria-invalid="true"]{border-bottom-color:#A3261C;box-shadow:inset 0 -2px 0 #A3261C}
+.bk-hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+.bk-small{margin:0 0 22px;font-size:14px;color:var(--mute)}
+.bk-err{margin:0 0 18px;padding:10px 14px;border-inline-start:3px solid #A3261C;background:#FBEDEB;color:#7A1C14;font-size:15px}
+.bk-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.bk-act .btn-main{flex:1 1 220px}
+.bk-act .btn[aria-busy="true"]{opacity:.7;cursor:progress}
+.bk-done .bk-q{display:flex;align-items:center;gap:14px}
+.bk-tick{display:grid;place-items:center;flex:none;width:44px;height:44px;background:var(--mint);border:1.5px solid var(--ink)}
+.bk-tick svg{width:24px;height:24px}
+.bk-lead{margin:0 0 24px;font-size:18px;line-height:1.6;color:var(--ink2)}
+.bk-load{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:16px}
+.bk-load::before{content:"";width:16px;height:16px;border:2px solid var(--hair2);border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+@media (max-width:599px){
+  .bk{width:100vw;border:0}
+  .bk-head{height:56px}
+  .bk-body{padding-top:22px}
+  .bk-svc{grid-template-columns:minmax(0,1fr) auto 16px;grid-template-areas:"nm pr ar" "mt mt ar";row-gap:2px}
+  .bk-svc .nm{grid-area:nm}.bk-svc .mt{grid-area:mt}.bk-svc .pr{grid-area:pr}.bk-svc .arr{grid-area:ar}
+  .bk-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bk-act .btn,.book-ctas .btn{width:100%}
+}
+@media (max-width:359px){.bk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">דילוג לתוכן</a>
 
+<p class="demo-bar" id="demoBar" lang="pt-BR" dir="ltr" hidden>Modo demonstração: horários, durações e agendamentos são exemplos e ficam só neste navegador. Para ver o site real, abra sem <b>?demo=1</b>.</p>
 <header class="top" id="top">
   <div class="wrap top-in">
     <div class="top-start">
@@ -393,10 +479,13 @@ html.review .rv-focus{outline:3px solid #D9A400!important;outline-offset:6px!imp
         <p class="eyebrow"><span class="n">04</span><span data-i18n="navBook">תור ומיקום</span></p>
         <h2 class="h-book" id="bookH" data-i18n="bookH">הכיסא מחכה&nbsp;לך.</h2>
         <p class="book-p"><span data-i18n="bookP" data-review="flow">שולחים הודעה בוואטסאפ, ונהוראי חוזר אליך עם תור פנוי.</span></p>
-        <a class="btn btn-main js-wa" href="#book" id="bookCta">
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.1-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>
-          <span data-i18n="ctaMsg">לשלוח הודעה בוואטסאפ</span>
-        </a>
+        <div class="book-ctas">
+          <a class="btn btn-main js-wa" href="#book" id="bookCta">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.1-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>
+            <span data-i18n="ctaMsg">לשלוח הודעה בוואטסאפ</span>
+          </a>
+          <a class="btn btn-line" href="#book" id="bookWa" target="_blank" rel="noopener" hidden></a>
+        </div>
         <div class="info">
           <div><p class="lbl" data-i18n="lblAddress">כתובת</p><div id="whereBox"></div></div>
           <div><p class="lbl" data-i18n="lblHours">שעות פתיחה</p><div id="whenBox"></div></div>
@@ -418,6 +507,12 @@ html.review .rv-focus{outline:3px solid #D9A400!important;outline-offset:6px!imp
   <button type="button" id="langBtn2">English</button>
 </footer>
 
+<dialog class="bk" id="bk" aria-labelledby="bkH">
+  <div class="bk-head"><p class="bk-h" id="bkH">קביעת תור</p><button type="button" class="bk-x" id="bkX" aria-label="סגירה">×</button></div>
+  <ol class="bk-steps" id="bkSteps" aria-hidden="true"></ol>
+  <div class="bk-body" id="bkBody"></div>
+</dialog>
+
 <dialog class="lb" id="lb"><button type="button" id="lbClose" aria-label="סגירה">×</button><img id="lbImg" alt=""></dialog>
 
 <div class="rvp" id="rvp" lang="pt-BR" hidden>
@@ -426,6 +521,8 @@ html.review .rv-focus{outline:3px solid #D9A400!important;outline-offset:6px!imp
   <button type="button" class="rvp-off" id="rvToggle">ocultar</button>
 </div>
 
+<script src="agenda-config.js"></script>
+<script src="agenda-core.js"></script>
 <script>
 /* ==========================================================================
    CONFIG — DADOS DO NEHORAI (preencher aqui; o resto do site se ajusta sozinho)
@@ -455,6 +552,8 @@ const CONFIG = {
   works: [],
   bio: { he: "", en: "" },      // 2–3 frases escritas com ele
   google: { rating: null, reviews: null, url: "" }, // nota real do Perfil da Empresa no Google
+  // Agendamento no site: o endereço da planilha fica em agenda-config.js (vale para o site e para o painel admin.html)
+  booking: { api: typeof NH_AGENDA_API === "string" ? NH_AGENDA_API.trim() : "" },
   siteUrl: "https://chaimovitz.github.io/nehorai-site"  // domínio final (para os dados do Google). Ex.: "https://nehorai.co.il"
 };
 
@@ -511,7 +610,30 @@ const I18N = {
     ratingTxt: "★ {r} · {n} ביקורות", phRating: "★ [0.0] · [000] ביקורות",
     chairAlt: "כיסא מספרה שחור בסטודיו",
     waMsg: "היי נהוראי, הגעתי מהאתר. אפשר לקבוע תור?", waMsgSvc: "היי נהוראי, הגעתי מהאתר. אפשר לקבוע תור ל{s}?",
-    foot: "נהוראי אמזלג · מספרה", close: "סגירה"
+    foot: "נהוראי אמזלג · מספרה", close: "סגירה",
+    ctaBook: "לקבוע תור", ctaPick: "לבחור יום ושעה", bookRowAriaB: "לקבוע תור ל{s}",
+    toc3B: "בוחרים שירות ושעה פנויה, וקובעים ישר מהאתר.",
+    pricesTapB: "לוחצים על \"לקבוע תור\", בוחרים יום ושעה פנויים, וזהו.",
+    bookPB: "בוחרים שעה פנויה כאן באתר, והתור נקבע מיד. יש שאלה? אפשר לשלוח הודעה בוואטסאפ.",
+    adminLink: "ניהול",
+    bkTitle: "קביעת תור", bkS1: "שירות", bkS2: "יום ושעה", bkS3: "פרטים",
+    bkQ1: "מה עושים?", bkQ2: "מתי נוח לך?", bkQ3: "על איזה שם לרשום?",
+    bkChange: "לשנות", bkToday: "היום", bkTomorrow: "מחר",
+    bkMorning: "בוקר", bkNoon: "צהריים", bkEvening: "ערב",
+    bkNoSlots: "אין שעות פנויות ביום הזה.",
+    bkNone: "כרגע אין תורים פנויים. אפשר לשלוח הודעה בוואטסאפ, ונהוראי ינסה להכניס אותך.",
+    bkName: "שם", bkPhone: "טלפון", bkPhonePh: "050-1234567",
+    bkPriv: "המספר רק בשביל התור.",
+    bkSubmit: "לקבוע את התור", bkSending: "רגע…", bkBack: "חזרה",
+    bkSumSvc: "שירות", bkSumWhen: "מתי", bkSumDur: "משך", bkSumPrice: "מחיר", bkAt: "{d}, {t}",
+    bkDoneH: "התור נקבע.", bkDoneP: "נתראה ב{d}, בשעה {t}.",
+    bkIcs: "להוסיף ליומן", bkChangeQ: "צריך לשנות או לבטל?", bkChangeWa: "שולחים הודעה בוואטסאפ",
+    bkErrTaken: "מישהו הרגע תפס את השעה הזאת. אפשר לבחור שעה אחרת.",
+    bkErrLimit: "כבר קבעת שני תורים. כדי לשנות או להוסיף, שולחים הודעה בוואטסאפ.",
+    bkErrName: "צריך שם, לפחות שתי אותיות.", bkErrPhone: "מספר הטלפון לא נראה תקין.",
+    bkErrNet: "משהו השתבש. אפשר לנסות שוב, או לקבוע בוואטסאפ.",
+    bkDown: "היומן לא זמין כרגע. אפשר לקבוע בוואטסאפ.", bkLoading: "בודקים שעות פנויות…",
+    waBooked: "היי נהוראי, קבעתי תור באתר ל{d}, בשעה {t}. רציתי לשנות משהו.", icsTitle: "{s} אצל נהוראי",
   },
   en: {
     docTitle: "Nehorai Amzalag · Barber",
@@ -548,13 +670,38 @@ const I18N = {
     ratingTxt: "★ {r} · {n} reviews", phRating: "★ [0.0] · [000] reviews",
     chairAlt: "A black barber chair in a studio",
     waMsg: "Hi Nehorai, I found you through the website. Can I book an appointment?", waMsgSvc: "Hi Nehorai, I found you through the website. Can I book a {s}?",
-    foot: "Nehorai Amzalag · Barber", close: "Close"
+    foot: "Nehorai Amzalag · Barber", close: "Close",
+    ctaBook: "Book now", ctaPick: "Pick a day and time", bookRowAriaB: "Book a {s}",
+    toc3B: "Pick a service and an open slot, and book right here.",
+    pricesTapB: "Tap “Book”, pick an open day and time, and you're done.",
+    bookPB: "Pick an open slot right here and your booking is confirmed at once. Got a question? Send a WhatsApp message.",
+    adminLink: "Admin",
+    bkTitle: "Book an appointment", bkS1: "Service", bkS2: "Day & time", bkS3: "Details",
+    bkQ1: "What are we doing?", bkQ2: "When suits you?", bkQ3: "Whose name is it under?",
+    bkChange: "Change", bkToday: "Today", bkTomorrow: "Tomorrow",
+    bkMorning: "Morning", bkNoon: "Afternoon", bkEvening: "Evening",
+    bkNoSlots: "No open slots on this day.",
+    bkNone: "There are no open slots right now. Send a WhatsApp message and Nehorai will try to fit you in.",
+    bkName: "Name", bkPhone: "Phone", bkPhonePh: "050-1234567",
+    bkPriv: "Your phone number is only used to arrange the appointment.",
+    bkSubmit: "Confirm booking", bkSending: "One moment…", bkBack: "Back",
+    bkSumSvc: "Service", bkSumWhen: "When", bkSumDur: "Duration", bkSumPrice: "Price", bkAt: "{d}, {t}",
+    bkDoneH: "You're booked.", bkDoneP: "See you on {d} at {t}.",
+    bkIcs: "Add to calendar", bkChangeQ: "Need to change or cancel?", bkChangeWa: "Send a WhatsApp message",
+    bkErrTaken: "Someone just took that time. Please pick another one.",
+    bkErrLimit: "You already have two upcoming bookings. To change or add one, send a WhatsApp message.",
+    bkErrName: "Please enter a name (at least two letters).", bkErrPhone: "That phone number doesn't look right.",
+    bkErrNet: "Something went wrong. Try again, or book on WhatsApp.",
+    bkDown: "Online booking isn't available right now. You can book on WhatsApp.", bkLoading: "Checking open slots…",
+    waBooked: "Hi Nehorai, I booked on the website for {d} at {t}. I'd like to change something.", icsTitle: "{s} with Nehorai",
   }
 };
 
 (function () {
   const DAYS = ["sun","mon","tue","wed","thu","fri","sat"];
   const ICON_WA = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.1-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>';
+  const ICON_CAL = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>';
+  const ICON_TICK = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const ICON_CLOCK = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -570,6 +717,12 @@ const I18N = {
   if (qs.get("review") === "1") review = true;
 
   const t = (k) => I18N[lang][k];
+  /* agendamento no site: com planilha ligada (CONFIG.booking.api) ou em demonstração (?demo=1) */
+  const AG = NHAgenda, BKC = CONFIG.booking || {};
+  const demo = !BKC.api && (qs.get("demo") === "1" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname));
+  let bookMode = !!BKC.api || demo;
+  let pub = null, pubP = null, pubAt = 0;
+  const tt = (k) => (bookMode && I18N[lang][k + "B"] != null ? I18N[lang][k + "B"] : I18N[lang][k]);
   const pick = (o) => (o && (o[lang] || "")) || "";
   const flag = (el, key, on) => { if (!el) return; if (on) el.setAttribute("data-review", key); else el.removeAttribute("data-review"); };
 
@@ -586,16 +739,23 @@ const I18N = {
   }
   const toMin = (hm) => { const [h, m] = hm.split(":").map(Number); return h * 60 + m; };
 
+  function weekHours() {
+    if (bookMode && pub && pub.open) return [0, 1, 2, 3, 4, 5, 6].map((d) => pub.settings.hours[d] || []);
+    if (CONFIG.hours) return DAYS.map((d) => (CONFIG.hours[d] ? [CONFIG.hours[d]] : []));
+    return null;
+  }
   function statusHtml() {
-    const H = CONFIG.hours;
+    const H = weekHours();
     if (!H) return { open: false, html: `<span class="dot"></span>${ph(t("phStatus"))}` };
-    const { day, mins } = israelNow(), today = H[DAYS[day]];
+    const { day, mins } = israelNow(), today = H[day];
     const ltr = (s) => `<span dir="ltr">${esc(s)}</span>`;
-    if (today && mins >= toMin(today[0]) && mins < toMin(today[1])) return { open: true, html: `<span class="dot"></span>${fill(esc(t("stOpen")), { t: ltr(today[1]) })}` };
-    if (today && mins < toMin(today[0])) return { open: false, html: `<span class="dot"></span>${fill(esc(t("stToday")), { t: ltr(today[0]) })}` };
+    const cur = today.find((r) => mins >= toMin(r[0]) && mins < toMin(r[1]));
+    if (cur) return { open: true, html: `<span class="dot"></span>${fill(esc(t("stOpen")), { t: ltr(cur[1]) })}` };
+    const later = today.find((r) => mins < toMin(r[0]));
+    if (later) return { open: false, html: `<span class="dot"></span>${fill(esc(t("stToday")), { t: ltr(later[0]) })}` };
     for (let i = 1; i <= 7; i++) {
-      const d = (day + i) % 7, h = H[DAYS[d]];
-      if (h) return { open: false, html: `<span class="dot"></span>${fill(esc(i === 1 ? t("stTomorrow") : t("stDay")), { d: esc(t("days")[d]), t: ltr(h[0]) })}` };
+      const d = (day + i) % 7, h = H[d];
+      if (h.length) return { open: false, html: `<span class="dot"></span>${fill(esc(i === 1 ? t("stTomorrow") : t("stDay")), { d: esc(t("days")[d]), t: ltr(h[0][0]) })}` };
     }
     return { open: false, html: "" };
   }
@@ -606,8 +766,8 @@ const I18N = {
     document.title = t("docTitle");
     const md = $('meta[name="description"]'); if (md) md.setAttribute("content", t("metaDesc"));
 
-    $$("[data-i18n]").forEach((el) => { const v = t(el.dataset.i18n); if (v != null) el.textContent = v; });
-    $$("[data-i18n-html]").forEach((el) => { const v = t(el.dataset.i18nHtml); if (v != null) el.innerHTML = v; });
+    $$("[data-i18n]").forEach((el) => { const v = tt(el.dataset.i18n); if (v != null) el.textContent = v; });
+    $$("[data-i18n-html]").forEach((el) => { const v = tt(el.dataset.i18nHtml); if (v != null) el.innerHTML = v; });
     $$("[data-i18n-alt]").forEach((el) => { const v = t(el.dataset.i18nAlt); if (v != null) el.alt = v; });
     $$("[data-i18n-aria]").forEach((el) => { const v = t(el.dataset.i18nAria); if (v != null) el.setAttribute("aria-label", v); });
 
@@ -621,10 +781,20 @@ const I18N = {
     $("#issue").innerHTML = `${esc(t("issue"))} · ${cityH} · ${year}`;
     $("#ruleCity").innerHTML = (cityEn ? esc(cityEn.toUpperCase()) : ph("[CITY]")) + ", ISRAEL";
     flag($("#ruleCity"), "city", !cityEn);
-    $("#footTxt").innerHTML = `${esc(t("foot"))} · ${cityH} · ${year}`;
+    const adm = bookMode ? ` · <a class="ftr-adm" href="admin.html${demo && qs.get("demo") === "1" ? "?demo=1" : ""}">${esc(t("adminLink"))}</a>` : "";
+    $("#footTxt").innerHTML = `${esc(t("foot"))} · ${cityH} · ${year}${adm}`;
 
-    $$(".js-wa").forEach((a) => { a.href = waUrl(); a.target = "_blank"; a.rel = "noopener"; });
-    flag($("#bookCta"), "wa", !CONFIG.whatsapp);
+    $$(".js-wa").forEach((a) => {
+      if (bookMode) { a.href = "#book"; a.removeAttribute("target"); a.removeAttribute("rel"); a.setAttribute("data-book", ""); }
+      else { a.href = waUrl(); a.target = "_blank"; a.rel = "noopener"; a.removeAttribute("data-book"); }
+    });
+    $("#heroCta").innerHTML = (bookMode ? ICON_CAL : ICON_WA) + `<span>${esc(bookMode ? t("ctaBook") : t("ctaWa"))}</span>`;
+    $("#bookCta").innerHTML = (bookMode ? ICON_CAL : ICON_WA) + `<span>${esc(bookMode ? t("ctaPick") : t("ctaMsg"))}</span>`;
+    const bw = $("#bookWa");
+    bw.hidden = !bookMode; bw.href = waUrl(); bw.innerHTML = ICON_WA + `<span>${esc(t("ctaMsg"))}</span>`;
+    flag(bookMode ? bw : $("#bookCta"), "wa", !CONFIG.whatsapp);
+    flag(bookMode ? $("#bookCta") : bw, "wa", false);
+    flag($("[data-i18n='bookP']"), "flow", !bookMode);
 
     const st = statusHtml(), se = $("#status");
     se.innerHTML = st.html; se.classList.toggle("open", st.open); se.hidden = !st.html;
@@ -635,23 +805,28 @@ const I18N = {
     bioEl.innerHTML = bio ? esc(bio) : esc(t("phBio"));
     bioEl.classList.toggle("todo", !bio); flag(bioEl, "bio", !bio);
 
-    // prices
+    // prices (com a planilha ligada, os serviços vêm do painel do barbeiro)
     let missing = false;
-    $("#priceList").innerHTML = CONFIG.services.map((s) => {
+    const fromPanel = bookMode && pub && pub.open;
+    const svcs = fromPanel ? pub.settings.services.map((v) => Object.assign({ confirmed: true }, v)) : CONFIG.services;
+    $("#priceList").innerHTML = svcs.map((s) => {
       const name = s[lang] || s.he;
       if (!s.confirmed || !s.minutes || !s.price) missing = true;
+      const btn = bookMode && (!fromPanel || s.minutes)
+        ? `<button type="button" class="p-book btn btn-s btn-book" data-book="" data-svc="${esc(s.id || "")}" data-name="${esc(s.he)}" aria-label="${esc(fill(t("bookRowAriaB"), { s: name }))}"><span class="ic">${ICON_CAL}</span><span class="tx">${esc(t("bookRow"))}</span></button>`
+        : `<a class="p-book btn btn-s btn-book" href="${esc(waUrl(name))}" target="_blank" rel="noopener" aria-label="${esc(fill(t("bookRowAria"), { s: name }))}"><span class="ic">${ICON_WA}</span><span class="tx">${esc(t("bookRow"))}</span></a>`;
       const fld = (txt) => `<span class="fld">${esc(txt)}</span>`;
       const time = s.minutes ? `<span>${esc(s.minutes)} ${esc(t("min"))}</span>` : fld(t("phMin"));
       const price = s.price ? `<span dir="ltr">₪${esc(s.price)}</span>` : fld(t("phPrice"));
       return `<li class="prow"><span class="p-name">${esc(name)}</span>` +
         `<span class="p-time">${ICON_CLOCK}<span class="sr">${esc(t("srTime"))} </span>${time}</span>` +
         `<span class="p-price"><span class="sr">${esc(t("srPrice"))} </span>${price}</span>` +
-        `<a class="p-book btn btn-s btn-book" href="${esc(waUrl(name))}" target="_blank" rel="noopener" aria-label="${esc(fill(t("bookRowAria"), { s: name }))}"><span class="ic">${ICON_WA}</span><span class="tx">${esc(t("bookRow"))}</span></a></li>`;
+        btn + `</li>`;
     }).join("");
-    $("#priceTap").textContent = t("pricesTap");
+    $("#priceTap").textContent = tt("pricesTap");
     $("#priceNote").innerHTML = missing ? ph(t("phPrices")) : "";
     $("#priceNote").hidden = !missing;
-    flag($("#priceList"), "services", CONFIG.services.some((s) => !s.confirmed));
+    flag($("#priceList"), "services", !fromPanel && CONFIG.services.some((s) => !s.confirmed));
 
     // works
     const grid = $("#worksGrid");
@@ -669,15 +844,14 @@ const I18N = {
     where.innerHTML = `<p>${addr ? esc(addr) : ph(t("phAddress"))}, ${cityH}</p>` +
       (addr && city ? `<p class="links"><a class="btn btn-s btn-line" href="https://waze.com/ul?q=${q}&navigate=yes" target="_blank" rel="noopener">${esc(t("waze"))} <span class="arr" aria-hidden="true"></span></a><a class="btn btn-s btn-line" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${esc(t("gmaps"))} <span class="arr" aria-hidden="true"></span></a></p>` : "");
     flag(where, "address", !(addr && city));
-    const when = $("#whenBox");
-    if (CONFIG.hours) {
+    const when = $("#whenBox"), WH = weekHours();
+    if (WH) {
       const today = israelNow().day;
-      when.innerHTML = `<ul class="hours">` + DAYS.map((d, i) => {
-        const h = CONFIG.hours[d];
-        return `<li class="${i === today ? "today" : ""}"><span>${esc(t("days")[i])}</span><span dir="ltr">${h ? esc(h[0] + "–" + h[1]) : esc(t("closed"))}</span></li>`;
-      }).join("") + `</ul>`;
+      when.innerHTML = `<ul class="hours">` + WH.map((h, i) =>
+        `<li class="${i === today ? "today" : ""}"><span>${esc(t("days")[i])}</span><span dir="ltr">${h.length ? esc(h.map((r) => r[0] + "–" + r[1]).join(", ")) : esc(t("closed"))}</span></li>`
+      ).join("") + `</ul>`;
     } else when.innerHTML = `<p>${ph(t("phHours"))}</p>`;
-    flag(when, "hours", !CONFIG.hours);
+    flag(when, "hours", !WH);
     const ig = String(CONFIG.instagram || "").replace(/^@/, ""), igBox = $("#igBox");
     igBox.innerHTML = ig ? `<a href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener" dir="ltr">@${esc(ig)}</a>` : `<p><span dir="ltr">${ph(t("phIg"))}</span></p>`;
     flag(igBox, "ig", !ig);
@@ -733,7 +907,7 @@ const I18N = {
     const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(data); document.head.appendChild(s);
   }
 
-  function setLang(l) { lang = l; try { localStorage.setItem("nh-lang", l); } catch (e) {} render(); }
+  function setLang(l) { lang = l; try { localStorage.setItem("nh-lang", l); } catch (e) {} render(); if (bk.open) bkRender(); }
   $("#langBtn").addEventListener("click", () => setLang(lang === "he" ? "en" : "he"));
   $("#langBtn2").addEventListener("click", () => { setLang(lang === "he" ? "en" : "he"); window.scrollTo({ top: 0 }); });
 
@@ -744,6 +918,205 @@ const I18N = {
   });
   $("#lbClose").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+
+
+  /* ---------- agendamento no site ---------- */
+  let demoP = null;
+  function loadScript(src) { return new Promise((res, rej) => { const el = document.createElement("script"); el.src = src; el.onload = res; el.onerror = rej; document.head.appendChild(el); }); }
+  function api(action, body) {
+    if (demo) {
+      demoP = demoP || loadScript("agenda-demo.js").then(() => NHDemo.init(CONFIG.services));
+      return demoP.then(() => NHDemo.call(action, body || {}));
+    }
+    if (action === "public") return fetch(BKC.api + "?action=public", { cache: "no-store" }).then((r) => r.json());
+    return fetch(BKC.api, { method: "POST", body: JSON.stringify(Object.assign({ action }, body || {})) }).then((r) => r.json());
+  }
+  function loadPublic(force) {
+    if (!pubP || force) {
+      pubP = api("public").then((d) => {
+        if (d && d.ok) { d.settings = AG.normSettings(d.settings); pub = d; pubAt = Date.now(); }
+        return pub;
+      }).catch(() => pub);
+    }
+    return pubP;
+  }
+
+  const bk = $("#bk"), bkBody = $("#bkBody");
+  let S = {};
+  const svcName = (v) => (v ? v[lang] || v.he : "");
+  const locale = () => (lang === "he" ? "he-IL" : "en-GB");
+  const longDate = (d) => new Intl.DateTimeFormat(locale(), { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(AG.parseDate(d)));
+  const monthShort = (d) => new Intl.DateTimeFormat(locale(), { month: "short", timeZone: "UTC" }).format(new Date(AG.parseDate(d)));
+  const WD_HE = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"];
+  const wdShort = (d) => (lang === "he" ? WD_HE[AG.weekday(d)] : new Intl.DateTimeFormat("en-GB", { weekday: "short", timeZone: "UTC" }).format(new Date(AG.parseDate(d))));
+  const priceTxt = (v) => (v && v.price ? `₪${v.price}` : "");
+  const waLink = (msg) => `https://wa.me/${String(CONFIG.whatsapp || "").replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`;
+
+  function matchSvc(key) {
+    if (!pub || !key) return null;
+    const list = AG.bookable(pub.settings);
+    return list.find((v) => v.id === key.id) || list.find((v) => v.he === key.name || v.en === key.name) || null;
+  }
+  function openBook(key) {
+    S = { step: 1, svc: null, date: null, err: "", done: null, sending: false };
+    document.documentElement.classList.add("bk-lock");
+    if (!bk.open) bk.showModal();
+    const go = () => {
+      if (!pub || !pub.open) { S.step = 0; }
+      else { const v = matchSvc(key); if (v) { S.svc = v.id; S.step = 2; } }
+      bkRender(true);
+    };
+    if (pub && Date.now() - pubAt < 60000) go();
+    else { S.step = -1; bkRender(); loadPublic(true).then(go); }
+  }
+  bk.addEventListener("close", () => document.documentElement.classList.remove("bk-lock"));
+  $("#bkX").addEventListener("click", () => bk.close());
+  bk.addEventListener("click", (e) => { if (e.target === bk) bk.close(); });
+
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-book]");
+    if (!a || !bookMode) return;
+    e.preventDefault();
+    openBook({ id: a.dataset.svc || "", name: a.dataset.name || "" });
+  });
+
+  function steps() {
+    $("#bkH").textContent = t("bkTitle");
+    $("#bkX").setAttribute("aria-label", t("close"));
+    const st = $("#bkSteps");
+    st.hidden = S.step < 1 || S.step > 3;
+    st.innerHTML = [t("bkS1"), t("bkS2"), t("bkS3")].map((x, i) =>
+      `<li class="${S.step === i + 1 ? "on" : S.step > i + 1 ? "ok" : ""}"><span class="n">0${i + 1}</span>${esc(x)}</li>`).join("");
+  }
+  function dayList(v) {
+    const now = AG.nowIn(AG.TZ), out = [];
+    for (let i = 0; i < pub.settings.horizonDays; i++) {
+      const d = AG.addDays(now.date, i);
+      out.push({ d, i, slots: AG.freeSlots(pub.settings, pub.busy, d, v.minutes, now) });
+    }
+    return out;
+  }
+  function summary(v, b) {
+    const rows = [[t("bkSumSvc"), esc(svcName(v))],
+      [t("bkSumWhen"), fill(esc(t("bkAt")), { d: esc(longDate(b.date)), t: `<span dir="ltr">${esc(b.time)}</span>` })],
+      [t("bkSumDur"), `${esc(v.minutes)} ${esc(t("min"))}`]];
+    if (v.price) rows.push([t("bkSumPrice"), `<span dir="ltr">${esc(priceTxt(v))}</span>`]);
+    return `<dl class="bk-sum">${rows.map((r) => `<div><dt>${esc(r[0])}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>`;
+  }
+  const demoNote = () => (demo ? `<p class="bk-demo" lang="pt-BR">Demonstração: horários e durações de exemplo. O que for marcado aqui fica só neste navegador.</p>` : "");
+  const waBtn = (cls) => `<a class="btn ${cls || "btn-line"}" href="${esc(waUrl())}" target="_blank" rel="noopener">${ICON_WA}<span>${esc(t("ctaMsg"))}</span></a>`;
+
+  function bkRender(focus) {
+    steps();
+    let h = demoNote();
+    if (S.step === -1) h += `<p class="bk-load">${esc(t("bkLoading"))}</p>`;
+    else if (S.step === 0) h += `<h2 class="bk-q" tabindex="-1">${esc(t("bkDown"))}</h2><div class="bk-act">${waBtn("btn-main")}</div>`;
+    else if (S.step === 1) {
+      h += `<h2 class="bk-q" tabindex="-1">${esc(t("bkQ1"))}</h2><ul class="bk-list">` + AG.bookable(pub.settings).map((v) =>
+        `<li><button type="button" class="bk-svc" data-act="svc" data-id="${esc(v.id)}"><span class="nm">${esc(svcName(v))}</span><span class="mt">${esc(v.minutes)} ${esc(t("min"))}</span><span class="pr" dir="ltr">${esc(priceTxt(v))}</span><span class="arr" aria-hidden="true"></span></button></li>`).join("") + `</ul>`;
+    } else if (S.step === 2) {
+      const v = AG.findService(pub.settings, S.svc), days = dayList(v);
+      const open = days.filter((x) => x.slots.length);
+      h += `<div class="bk-chosen"><span><b>${esc(svcName(v))}</b> · ${esc(v.minutes)} ${esc(t("min"))}</span><button type="button" class="bk-link" data-act="to1">${esc(t("bkChange"))}</button></div>`;
+      h += `<h2 class="bk-q" tabindex="-1">${esc(t("bkQ2"))}</h2>`;
+      if (!open.length) h += `<p class="bk-msg">${esc(t("bkNone"))}</p><div class="bk-act" style="margin-top:20px">${waBtn("btn-main")}</div>`;
+      else {
+        if (!S.date || !open.some((x) => x.d === S.date)) S.date = open[0].d;
+        h += `<div class="bk-days" role="group" aria-label="${esc(t("bkS2"))}">` + days.map((x) => {
+          const top = x.i === 0 ? t("bkToday") : x.i === 1 ? t("bkTomorrow") : wdShort(x.d);
+          return `<button type="button" class="bk-day" data-act="day" data-d="${x.d}" aria-pressed="${x.d === S.date}" aria-label="${esc(longDate(x.d))}"${x.slots.length ? "" : " disabled"}><span class="wd">${esc(top)}</span><span class="dn">${+x.d.slice(8)}</span><span class="mo">${esc(monthShort(x.d))}</span></button>`;
+        }).join("") + `</div>`;
+        const day = days.find((x) => x.d === S.date);
+        h += `<p class="bk-q2">${esc(longDate(S.date))}</p>`;
+        const parts = [[t("bkMorning"), 0, 720], [t("bkNoon"), 720, 1020], [t("bkEvening"), 1020, 1441]];
+        parts.forEach(([label, a, b]) => {
+          const list = day.slots.filter((x) => AG.toMin(x) >= a && AG.toMin(x) < b);
+          if (list.length) h += `<p class="bk-part">${esc(label)}</p><div class="bk-grid">` + list.map((x) => `<button type="button" class="bk-time" data-act="time" data-t="${x}">${x}</button>`).join("") + `</div>`;
+        });
+      }
+    } else if (S.step === 3) {
+      const v = AG.findService(pub.settings, S.svc);
+      h += `<h2 class="bk-q" tabindex="-1">${esc(t("bkQ3"))}</h2>` + summary(v, { date: S.date, time: S.time });
+      h += S.err ? `<p class="bk-err" role="alert">${esc(S.err)}</p>` : "";
+      h += `<form id="bkForm" novalidate>
+        <div class="bk-fld"><label for="bkName">${esc(t("bkName"))}</label><input id="bkName" name="name" autocomplete="name" maxlength="60" required value="${esc(S.name || "")}"></div>
+        <div class="bk-fld"><label for="bkPhone">${esc(t("bkPhone"))}</label><input id="bkPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20" placeholder="${esc(t("bkPhonePh"))}" required value="${esc(S.phone || "")}"></div>
+        <div class="bk-hp" aria-hidden="true"><label for="bkWeb">Website</label><input id="bkWeb" name="website" tabindex="-1" autocomplete="off"></div>
+        <p class="bk-small">${esc(t("bkPriv"))}</p>
+        <div class="bk-act"><button type="submit" class="btn btn-main"${S.sending ? ' aria-busy="true" disabled' : ""}>${esc(S.sending ? t("bkSending") : t("bkSubmit"))}</button><button type="button" class="bk-link" data-act="to2">${esc(t("bkBack"))}</button></div>
+      </form>`;
+    } else if (S.step === 4) {
+      const v = AG.findService(pub.settings, S.svc) || { minutes: S.done.minutes, he: "", en: "" };
+      const ics = icsUrl(S.done, v);
+      h += `<div class="bk-done"><h2 class="bk-q" tabindex="-1"><span class="bk-tick">${ICON_TICK}</span>${esc(t("bkDoneH"))}</h2>
+        <p class="bk-lead">${fill(esc(t("bkDoneP")), { d: esc(longDate(S.done.date)), t: `<span dir="ltr">${esc(S.done.time)}</span>` })}</p>
+        ${summary(v, S.done)}
+        <div class="bk-act" style="margin-bottom:24px"><a class="btn btn-line" href="${ics}" download="nehorai.ics">${ICON_CAL}<span>${esc(t("bkIcs"))}</span></a><button type="button" class="btn btn-main" data-act="close">${esc(t("close"))}</button></div>
+        <p class="bk-small">${esc(t("bkChangeQ"))} <a class="bk-link" href="${esc(waLink(fill(t("waBooked"), { d: longDate(S.done.date), t: S.done.time })))}" target="_blank" rel="noopener">${esc(t("bkChangeWa"))}</a></p></div>`;
+    }
+    bkBody.innerHTML = h;
+    if (S.step === 2) {
+      const strip = bkBody.querySelector(".bk-days"), on = bkBody.querySelector('.bk-day[aria-pressed="true"]');
+      if (strip && on) { const sr = strip.getBoundingClientRect(), or = on.getBoundingClientRect(); strip.scrollLeft += (or.left + or.width / 2) - (sr.left + sr.width / 2); }
+    }
+    if (focus) { const q = bkBody.querySelector(".bk-q"); if (q) q.focus({ preventScroll: true }); bkBody.scrollTop = 0; }
+  }
+
+  function icsUrl(b, v) {
+    const p = (n) => String(n).padStart(2, "0");
+    const dt = (m) => b.date.replace(/-/g, "") + "T" + p(Math.floor(m / 60)) + p(m % 60) + "00";
+    const st = AG.toMin(b.time), en = Math.min(st + (b.minutes || v.minutes || 30), 1439);
+    const addr = [pick(CONFIG.address), pick(CONFIG.city)].filter(Boolean).join(", ");
+    const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Nehorai//Booking//HE", "BEGIN:VEVENT",
+      "UID:" + (b.id || Date.now()) + "@nehorai", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
+      "DTSTART;TZID=Asia/Jerusalem:" + dt(st), "DTEND;TZID=Asia/Jerusalem:" + dt(en),
+      "SUMMARY:" + fill(t("icsTitle"), { s: svcName(v) || t("bkTitle") })];
+    if (addr) L.push("LOCATION:" + addr.replace(/[,;]/g, (c) => "\\" + c));
+    L.push("END:VEVENT", "END:VCALENDAR");
+    return "data:text/calendar;charset=utf-8," + encodeURIComponent(L.join("\r\n"));
+  }
+
+  bkBody.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act]");
+    if (!b) return;
+    const act = b.dataset.act;
+    if (act === "svc") { S.svc = b.dataset.id; S.step = 2; S.date = null; bkRender(true); }
+    else if (act === "to1") { S.step = 1; bkRender(true); }
+    else if (act === "day") { S.date = b.dataset.d; bkRender(); const q = bkBody.querySelector(".bk-q2"); if (q) q.scrollIntoView({ block: "start", behavior: "smooth" }); }
+    else if (act === "time") { S.time = b.dataset.t; S.step = 3; S.err = ""; bkRender(true); }
+    else if (act === "to2") { keepForm(); S.step = 2; bkRender(true); }
+    else if (act === "close") bk.close();
+  });
+  function keepForm() { const n = $("#bkName"), ph2 = $("#bkPhone"); if (n) S.name = n.value; if (ph2) S.phone = ph2.value; }
+
+  bkBody.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (S.sending) return;
+    keepForm();
+    const name = (S.name || "").trim(), phone = AG.normPhone(S.phone);
+    const bad = (id, msg) => { S.err = msg; bkRender(); const el = $(id); if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); } };
+    if (name.length < 2) return bad("#bkName", t("bkErrName"));
+    if (!phone) return bad("#bkPhone", t("bkErrPhone"));
+    S.sending = true; S.err = ""; bkRender();
+    api("book", { serviceId: S.svc, date: S.date, time: S.time, name, phone: S.phone, lang, website: ($("#bkWeb") || {}).value || "" })
+      .then((r) => {
+        S.sending = false;
+        if (r && r.ok) { S.done = Object.assign({ date: S.date, time: S.time }, r.booking); S.step = 4; loadPublic(true); bkRender(true); return; }
+        const code = r && r.error;
+        if (code === "taken") { S.step = 2; loadPublic(true).then(() => { S.err = ""; bkRender(true); const q = bkBody.querySelector(".bk-q"); if (q) q.insertAdjacentHTML("afterend", `<p class="bk-err" role="alert">${esc(t("bkErrTaken"))}</p>`); }); return; }
+        S.err = code === "limit" ? t("bkErrLimit") : code === "phone" ? t("bkErrPhone") : code === "name" ? t("bkErrName") : t("bkErrNet");
+        bkRender();
+      })
+      .catch(() => { S.sending = false; S.err = t("bkErrNet"); bkRender(); });
+  });
+
+  $("#demoBar").hidden = !demo;
+  if (bookMode) {
+    loadPublic().then((d) => {
+      if (!d || !d.open) { if (!demo) { bookMode = false; } }
+      render();
+    });
+  }
 
   render(); jsonLd();
   setInterval(() => { const st = statusHtml(), se = $("#status"); se.innerHTML = st.html; se.classList.toggle("open", st.open); }, 60000);

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ניהול · נהוראי</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Noto+Sans+Hebrew:wdth,wght@62.5..100,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFFFF; --ink:#121212; --ink2:#2F2F2F; --mute:#666361; --hair:#E6E3DF; --hair2:#D6D2CC; --soft:#F4F3F0;
+  --mint:#43C9A8; --mint-soft:#E9F8F3; --teal:#1C7363; --red:#A3261C;
+  --pad:clamp(16px,4vw,40px);
+  --f-he:"Noto Sans Hebrew","Archivo",system-ui,sans-serif;
+  --f-en:"Archivo","Noto Sans Hebrew",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono","Noto Sans Hebrew",ui-monospace,monospace;
+  --f-wide:"Archivo",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-he);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html[lang="en"] body{font-family:var(--f-en)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1000px;margin-inline:auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo-bar{margin:0;padding:8px var(--pad);background:#FFF6CC;border-bottom:1px dashed #B59A2A;color:#5A4A00;font-size:13px;text-align:center}
+
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+.wm{font-family:var(--f-wide);font-weight:900;font-stretch:125%;font-size:20px;letter-spacing:-.02em;direction:ltr}
+.tag{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--teal)}
+:lang(he) .tag{font-family:var(--f-he);font-size:14px;letter-spacing:0;font-weight:600}
+.top-end{display:flex;align-items:center;gap:16px}
+.lang{background:none;border:0;padding:6px 0;cursor:pointer;font-family:var(--f-mono);font-size:13px;letter-spacing:.08em;border-bottom:2px solid transparent}
+.lang:hover{border-bottom-color:var(--mint)}
+
+/* botões (os mesmos do site) */
+.btn{--bh:52px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--bh);padding:0 22px;border:1.5px solid var(--ink);background:none;font-size:16px;font-weight:700;line-height:1.15;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-s{--bh:44px;padding:0 16px;font-size:15px;font-weight:600}
+.btn-main{background:var(--mint)}
+.btn-main:hover{background:var(--ink);color:var(--mint)}
+.btn-line:hover{background:var(--mint)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.link{background:none;border:0;padding:4px 0;cursor:pointer;font-size:14px;font-weight:600;border-bottom:2px solid var(--mint);text-decoration:none;white-space:nowrap}
+.link-red{border-bottom-color:#E7A9A2;color:var(--red)}
+
+/* tela de entrada */
+.login{max-width:420px;margin:clamp(48px,12vh,120px) auto 80px}
+.h1{margin:0 0 10px;font-weight:800;font-stretch:92%;font-size:clamp(34px,6vw,48px);line-height:1.05;letter-spacing:-.01em}
+.lead{margin:0 0 28px;color:var(--ink2);font-size:17px}
+.fld{margin:0 0 16px}
+.fld label,.lbl{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+.inp{display:block;width:100%;height:50px;padding:0 12px;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:var(--soft)}
+.inp:focus{outline:none;background:var(--mint-soft);box-shadow:inset 0 -2px 0 var(--teal);border-bottom-color:var(--teal)}
+select.inp{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(-45deg,transparent 50%,var(--ink) 50%);background-size:6px 6px;background-repeat:no-repeat;background-position:14px 50%,20px 50%;padding-inline-end:12px;padding-inline-start:34px}
+html[dir="ltr"] select.inp{background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;padding-inline-start:12px;padding-inline-end:34px}
+.inp[type="time"],.inp[type="date"],.inp.num{direction:ltr;text-align:start}
+html[dir="rtl"] .inp[type="time"],html[dir="rtl"] .inp[type="date"],html[dir="rtl"] .inp.num{text-align:right}
+.err{margin:0 0 16px;padding:10px 14px;border-inline-start:3px solid var(--red);background:#FBEDEB;color:#7A1C14;font-size:15px}
+.ok{color:var(--teal);font-weight:600;font-size:15px}
+.hint{color:var(--mute);font-size:14px}
+
+/* abas */
+.tabs{display:flex;gap:28px;margin:22px 0 0;border-bottom:1px solid var(--ink)}
+.tab{background:none;border:0;padding:10px 0 9px;margin-bottom:-1px;font-size:17px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;cursor:pointer}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--mint)}
+
+/* agenda */
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 16px}
+.bar .h2{margin:0}
+.h2{font-weight:800;font-stretch:92%;font-size:clamp(26px,4vw,34px);line-height:1.1}
+.bar-btns{display:flex;gap:10px}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 10px;margin-inline:-2px}
+@media (pointer:coarse){.days{scrollbar-width:none}.days::-webkit-scrollbar{display:none}}
+.day{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:64px;min-height:78px;padding:8px 0;border:1.5px solid var(--ink);background:none;cursor:pointer;scroll-snap-align:start}
+.day .wd{font-size:13px;font-weight:600}
+.day .dn{font-family:var(--f-wide);font-weight:700;font-size:22px;line-height:1;font-variant-numeric:tabular-nums}
+.day .ct{font-size:12px;color:var(--mute);min-height:1.2em}
+.day.closed{border-color:var(--hair2);color:#9F9A93}
+.day[aria-pressed="true"]{background:var(--mint);color:var(--ink);border-color:var(--ink)}
+.day[aria-pressed="true"] .ct{color:var(--ink)}
+.day.has .ct{color:var(--teal);font-weight:600}
+.day[aria-pressed="true"].has .ct{color:var(--ink)}
+.dayhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin:22px 0 0;padding:14px 0 12px;border-top:1px solid var(--ink)}
+.dayhead h3{margin:0;font-size:20px;font-weight:800}
+.dayhead p{font-size:14px;color:var(--mute)}
+.list{list-style:none;margin:0;padding:0}
+.bk{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--hair2)}
+.bk-t{font-family:var(--f-wide);font-weight:700;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums;direction:ltr;text-align:end}
+html[dir="ltr"] .bk-t{text-align:start}
+.bk-t small{display:block;font-family:var(--f-he);font-weight:400;font-size:12px;color:var(--mute)}
+.bk-m b{display:block;font-size:17px;line-height:1.3}
+.bk-m > span{display:block;font-size:14px;color:var(--ink2)}
+.bk-m .note{color:var(--mute);font-style:italic}
+.src{display:inline-block;margin-inline-start:6px;padding:0 6px;border:1px solid var(--hair2);font-size:11px;font-weight:500;color:var(--mute);vertical-align:2px}
+.bk-a{display:flex;align-items:center;gap:8px}
+.ib{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--ink);background:none;cursor:pointer;text-decoration:none;transition:background-color .2s}
+.ib svg{width:19px;height:19px}
+.ib:hover{background:var(--mint)}
+.ib-x{border-color:#D9B5B0;color:var(--red)}
+.ib-x:hover{background:#FBEDEB}
+.bk.off{opacity:.55}
+.bk.off .bk-m b{text-decoration:line-through}
+.empty{padding:28px 0;border-top:1px solid var(--hair2);color:var(--mute)}
+.gap{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--hair2);font-size:13px;color:var(--mute)}
+.gap::before{content:"";width:8px;height:8px;background:var(--mint)}
+
+/* formulário de tour novo */
+.card{margin:16px 0 8px;padding:20px;border:1.5px solid var(--ink);background:#FCFCFB}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:6px}
+
+/* configurações */
+.sec{margin:34px 0 0;padding-top:16px;border-top:1px solid var(--ink)}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin:0 0 6px;font-size:21px;font-weight:800}
+.sec-h .n{font-family:var(--f-mono);font-size:12px;font-weight:500;color:var(--teal)}
+.sec > .hint{margin-bottom:16px}
+.hrow{display:grid;grid-template-columns:96px 110px minmax(0,1fr);gap:10px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--hair2)}
+.hrow .dname{font-weight:700}
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:15px;user-select:none}
+.sw input{appearance:none;-webkit-appearance:none;width:40px;height:24px;margin:0;border:1.5px solid var(--ink);background:var(--soft);position:relative;cursor:pointer;flex:none}
+.sw input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:15px;height:15px;background:var(--ink);transition:inset-inline-start .2s var(--ease)}
+.sw input:checked{background:var(--mint)}
+.sw input:checked::after{inset-inline-start:19px}
+.ranges{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.rng{display:inline-flex;align-items:center;gap:6px}
+.rng .inp{width:138px;height:44px;padding:0 8px}
+.rng span{color:var(--mute)}
+.srow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.1fr) 90px 100px 44px;gap:10px;align-items:end;padding:12px 0;border-top:1px solid var(--hair2)}
+.srow .fld{margin:0}
+.srow .lbl{font-size:12px;color:var(--mute);font-weight:500}
+.brow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:12px 0;border-top:1px solid var(--hair2)}
+.brow b{font-variant-numeric:tabular-nums}
+.badd{display:grid;grid-template-columns:150px auto 120px 120px minmax(0,1fr);gap:10px 14px;align-items:end;margin-bottom:12px}
+.badd .fld{margin:0}
+.gen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px}
+.savebar{position:sticky;bottom:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:34px calc(var(--pad) * -1) 0;padding:14px var(--pad) calc(14px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--ink)}
+.dirty{color:#8A5A00;font-size:14px}
+.foot{margin:48px 0 32px;font-size:13px;color:var(--mute)}
+
+@media (max-width:719px){
+  .hrow{grid-template-columns:1fr auto;grid-template-areas:"d s" "r r"}
+  .hrow .dname{grid-area:d}.hrow .sw{grid-area:s}.hrow .ranges{grid-area:r}
+  .srow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;grid-template-areas:"he he x" "en en en" "mi pr pr"}
+  .srow .f-he{grid-area:he}.srow .f-en{grid-area:en}.srow .f-mi{grid-area:mi}.srow .f-pr{grid-area:pr}.srow .x{grid-area:x}
+  .badd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .badd .f-date{grid-column:1 / -1}.badd .f-all{grid-column:1 / -1}.badd .f-note{grid-column:1 / -1}
+  .gen{grid-template-columns:1fr}
+  .bk{grid-template-columns:62px minmax(0,1fr);grid-template-areas:"t m" "a a"}
+  .bk-t{grid-area:t;font-size:20px}.bk-m{grid-area:m}.bk-a{grid-area:a;padding-inline-start:78px}
+  .grid2{grid-template-columns:1fr}
+  .savebar .btn{flex:1}
+}
+</style>
+</head>
+<body>
+<p class="demo-bar" id="demoBar" lang="pt-BR" dir="ltr" hidden>Modo demonstração: qualquer código entra, e os horários e clientes são exemplos que ficam só neste navegador.</p>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./" id="home"><span class="wm" lang="en">NEHORAI</span><span class="tag" id="tag">ניהול</span></a>
+    <div class="top-end">
+      <button type="button" class="lang" id="langBtn">EN</button>
+      <button type="button" class="link" id="logout" hidden>יציאה</button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<script src="agenda-config.js"></script>
+<script src="agenda-core.js"></script>
+<script>
+(function () {
+  "use strict";
+  const A = NHAgenda;
+  const API = (typeof NH_AGENDA_API === "string" ? NH_AGENDA_API : "").trim();
+  const qs = new URLSearchParams(location.search);
+  const demo = !API && (qs.get("demo") === "1" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname));
+
+  const T = {
+    he: {
+      title: "ניהול · נהוראי", tag: "ניהול", langBtn: "EN", logout: "יציאה",
+      loginH: "כניסה לניהול", loginP: "כאן רואים את התורים ומעדכנים שעות, שירותים ומחירים.", pin: "קוד כניסה", enter: "כניסה",
+      errPin: "הקוד לא נכון.", errLocked: "יותר מדי ניסיונות. אפשר לנסות שוב בעוד רבע שעה.",
+      errNoPin: "עוד לא נקבע קוד כניסה. צריך להגדיר ADMIN_PIN בהגדרות של הסקריפט.",
+      errNet: "אין חיבור לשרת. כדאי לבדוק את האינטרנט ולנסות שוב.", errNoApi: "היומן עוד לא מחובר לגיליון.",
+      tabAgenda: "יומן", tabSettings: "הגדרות",
+      agendaH: "התורים", refresh: "רענון", add: "תור חדש",
+      today: "היום", tomorrow: "מחר", wd: ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"],
+      cnt0: "—", cnt1: "תור אחד", cntN: "{n} תורים",
+      dayCount0: "אין תורים", dayCount1: "תור אחד", dayCountN: "{n} תורים",
+      emptyDay: "אין תורים ביום הזה.", dayClosed: "סגור ביום הזה", dayHours: "פתוח {h}", blocked: "חסום {f}–{t}",
+      min: "דק׳", fromSite: "מהאתר", manual: "ידני", cancelled: "בוטל",
+      aWa: "לשלוח וואטסאפ ל{n}", aCall: "להתקשר ל{n}", aCancel: "לבטל את התור של {n}",
+      confirmCancel: "לבטל את התור של {n} ב־{t}?",
+      newH: "תור חדש", fSvc: "שירות", fOther: "אחר (לכתוב משך)", fMin: "משך בדקות", fDate: "תאריך", fTime: "שעה",
+      fName: "שם", fPhone: "טלפון (לא חובה)", fNote: "הערה (לא חובה)", save: "שמירה", cancel: "ביטול",
+      errTaken: "כבר יש תור שחופף לשעה הזאת.", force: "לקבוע בכל זאת", errName: "צריך שם.", errPhone: "מספר הטלפון לא תקין.",
+      errWhen: "צריך תאריך ושעה.", errSvc: "צריך לבחור שירות, או לכתוב משך.",
+      days: ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"],
+      hoursH: "שעות פתיחה", hoursP: "השעות שבהן אפשר לקבוע תור באתר. אם יש הפסקה באמצע היום, מוסיפים אותה כאן.",
+      open: "פתוח", addBreak: "+ הפסקה", noBreak: "להוריד הפסקה",
+      svcH: "שירותים ומחירים", svcP: "זה מה שמופיע באתר. שירות בלי משך לא יופיע בקביעת התורים.",
+      svcHe: "שם בעברית", svcEn: "שם באנגלית", svcMin: "דקות", svcPrice: "מחיר ₪", addSvc: "+ שירות", del: "מחיקה",
+      blkH: "חופשות וחסימות", blkP: "ימים או שעות שבהם לא מקבלים תורים. ההערה רק בשבילך, היא לא מופיעה באתר.",
+      allDay: "כל היום", from: "משעה", to: "עד שעה", note: "הערה", addBlk: "+ חסימה", delSvc: "מחיקת {s}", blockedDay: "חסום כל היום", blkNone: "אין חסימות.",
+      genH: "כללי", step: "תורים מתחילים", stepOpt: "כל {n} דק׳", notice: "עד מתי אפשר לקבוע",
+      noticeOpts: { 0: "עד הרגע האחרון", 30: "חצי שעה לפני", 60: "שעה לפני", 120: "שעתיים לפני", 180: "שלוש שעות לפני", 1440: "יום לפני" },
+      horizon: "כמה ימים קדימה אפשר לקבוע", horizonOpt: "{n} ימים",
+      saveSettings: "שמירת ההגדרות", saved: "נשמר.", dirty: "יש שינויים שלא נשמרו.",
+      errHours: "יש שעה לא תקינה: שעת הסיום צריכה להיות אחרי שעת ההתחלה.",
+      foot: "", siteLink: "חזרה לאתר"
+    },
+    en: {
+      title: "Admin · Nehorai", tag: "Admin", langBtn: "עב׳", logout: "Log out",
+      loginH: "Admin login", loginP: "See your bookings and update hours, services and prices.", pin: "Access code", enter: "Log in",
+      errPin: "Wrong code.", errLocked: "Too many attempts. Try again in 15 minutes.",
+      errNoPin: "No access code has been set yet. Set ADMIN_PIN in the script properties.",
+      errNet: "Can't reach the server. Check your connection and try again.", errNoApi: "The calendar isn't connected to the spreadsheet yet.",
+      tabAgenda: "Calendar", tabSettings: "Settings",
+      agendaH: "Bookings", refresh: "Refresh", add: "New booking",
+      today: "Today", tomorrow: "Tmrw", wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+      cnt0: "—", cnt1: "1 booking", cntN: "{n}",
+      dayCount0: "No bookings", dayCount1: "1 booking", dayCountN: "{n} bookings",
+      emptyDay: "No bookings on this day.", dayClosed: "Closed on this day", dayHours: "Open {h}", blocked: "Blocked {f}–{t}",
+      min: "min", fromSite: "website", manual: "manual", cancelled: "Cancelled",
+      aWa: "Send {n} a WhatsApp", aCall: "Call {n}", aCancel: "Cancel {n}'s booking",
+      confirmCancel: "Cancel {n}'s booking at {t}?",
+      newH: "New booking", fSvc: "Service", fOther: "Other (set duration)", fMin: "Duration in minutes", fDate: "Date", fTime: "Time",
+      fName: "Name", fPhone: "Phone (optional)", fNote: "Note (optional)", save: "Save", cancel: "Cancel",
+      errTaken: "This overlaps another booking.", force: "Book anyway", errName: "Please enter a name.", errPhone: "That phone number isn't valid.",
+      errWhen: "Please pick a date and time.", errSvc: "Pick a service, or enter a duration.",
+      days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      hoursH: "Opening hours", hoursP: "The hours when clients can book on the website. Add a break if you have one in the middle of the day.",
+      open: "Open", addBreak: "+ Break", noBreak: "Remove break",
+      svcH: "Services & prices", svcP: "This is what the website shows. A service without a duration can't be booked online.",
+      svcHe: "Hebrew name", svcEn: "English name", svcMin: "Minutes", svcPrice: "Price ₪", addSvc: "+ Service", del: "Delete",
+      blkH: "Time off & blocks", blkP: "Days or hours when you don't take bookings. The note is only for you; it isn't shown on the website.",
+      allDay: "All day", from: "From", to: "To", note: "Note", addBlk: "+ Block", delSvc: "Delete {s}", blockedDay: "Blocked all day", blkNone: "No blocks.",
+      genH: "General", step: "Slots start", stepOpt: "Every {n} min", notice: "Latest time to book",
+      noticeOpts: { 0: "Up to the last minute", 30: "30 minutes before", 60: "1 hour before", 120: "2 hours before", 180: "3 hours before", 1440: "1 day before" },
+      horizon: "How far ahead clients can book", horizonOpt: "{n} days",
+      saveSettings: "Save settings", saved: "Saved.", dirty: "You have unsaved changes.",
+      errHours: "One of the hours is invalid: the end time must be after the start time.",
+      foot: "", siteLink: "Back to the website"
+    }
+  };
+  let lang = "he";
+  try { lang = qs.get("lang") === "en" ? "en" : (localStorage.getItem("nh-lang") === "en" ? "en" : "he"); } catch (e) {}
+  const t = (k) => T[lang][k];
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => (o[k] ?? ""));
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const $ = (s, r = document) => r.querySelector(s);
+  const app = $("#app");
+  const ICON = {
+    wa: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 21l2.1-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>',
+    tel: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3.5h3.5l1.8 4.5-2.3 1.5a11 11 0 0 0 6.5 6.5l1.5-2.3 4.5 1.8V19a1.5 1.5 0 0 1-1.5 1.5A16.5 16.5 0 0 1 3.5 5 1.5 1.5 0 0 1 5 3.5z"/></svg>',
+    x: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    ref: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg>',
+    plus: '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M12 5v14M5 12h14"/></svg>'
+  };
+
+  /* ---------- conexão ---------- */
+  let demoP = null;
+  function loadScript(src) { return new Promise((res, rej) => { const el = document.createElement("script"); el.src = src; el.onload = res; el.onerror = rej; document.head.appendChild(el); }); }
+  function api(action, body) {
+    if (demo) { demoP = demoP || loadScript("agenda-demo.js"); return demoP.then(() => NHDemo.call(action, body)); }
+    if (!API) return Promise.resolve({ ok: false, error: "no_api" });
+    return fetch(API, { method: "POST", body: JSON.stringify(Object.assign({ action }, body)) }).then((r) => r.json());
+  }
+  const errText = (code) => ({ pin: t("errPin"), locked: t("errLocked"), no_pin: t("errNoPin"), no_api: t("errNoApi"), taken: t("errTaken"),
+    name: t("errName"), phone: t("errPhone"), when: t("errWhen"), service: t("errSvc") }[code] || t("errNet"));
+
+  /* ---------- estado ---------- */
+  const st = { pin: "", settings: null, bookings: [], sel: null, tab: "agenda", draft: null, dirty: false, saved: false, err: "", adding: false, addErr: "", addForce: false, busy: false };
+  try { st.pin = sessionStorage.getItem("nh-pin") || ""; } catch (e) {}
+  const today = () => A.nowIn(A.TZ).date;
+  const locale = () => (lang === "he" ? "he-IL" : "en-GB");
+  const longDate = (d) => new Intl.DateTimeFormat(locale(), { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(A.parseDate(d)));
+
+  function login(pin) {
+    st.busy = true; st.err = ""; render();
+    return api("admin_login", { pin }).then((r) => {
+      st.busy = false;
+      if (!r || !r.ok) { st.err = errText(r && r.error); st.pin = ""; try { sessionStorage.removeItem("nh-pin"); } catch (e) {} render(); return; }
+      st.pin = pin; try { sessionStorage.setItem("nh-pin", pin); } catch (e) {}
+      st.settings = r.settings; st.sel = st.sel || today();
+      return loadList();
+    }).catch(() => { st.busy = false; st.err = t("errNet"); render(); });
+  }
+  function loadList() {
+    const from = today();
+    return api("admin_list", { pin: st.pin, from, to: A.addDays(from, 60) }).then((r) => {
+      if (r && r.ok) { st.bookings = r.bookings; st.err = ""; }
+      else if (r && (r.error === "pin" || r.error === "locked")) { logout(); return; }
+      else st.err = errText(r && r.error);
+      render();
+    }).catch(() => { st.err = t("errNet"); render(); });
+  }
+  function logout() { st.pin = ""; st.settings = null; st.bookings = []; try { sessionStorage.removeItem("nh-pin"); } catch (e) {} render(); }
+
+  /* ---------- telas ---------- */
+  function render() {
+    document.documentElement.lang = lang; document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+    document.title = t("title"); $("#tag").textContent = t("tag");
+    $("#langBtn").textContent = t("langBtn"); $("#logout").textContent = t("logout");
+    $("#logout").hidden = !st.settings;
+    $("#demoBar").hidden = !demo;
+    if (!st.settings) return renderLogin();
+    let h = `<div class="tabs" role="tablist">
+      <button type="button" class="tab" role="tab" data-tab="agenda" aria-selected="${st.tab === "agenda"}">${esc(t("tabAgenda"))}</button>
+      <button type="button" class="tab" role="tab" data-tab="settings" aria-selected="${st.tab === "settings"}">${esc(t("tabSettings"))}</button></div>`;
+    h += st.tab === "agenda" ? agendaHtml() : settingsHtml();
+    h += `<p class="foot">${esc(t("foot"))}<a class="link" href="./${demo && qs.get("demo") === "1" ? "?demo=1" : ""}">${esc(t("siteLink"))}</a></p>`;
+    const keepScroll = window.scrollY;
+    app.innerHTML = h;
+    window.scrollTo(0, keepScroll);
+    centerDay($(".days"), $(".day[aria-pressed='true']"));
+  }
+
+  function centerDay(strip, on) {
+    if (!strip || !on) return;
+    const sr = strip.getBoundingClientRect(), or = on.getBoundingClientRect();
+    strip.scrollLeft += (or.left + or.width / 2) - (sr.left + sr.width / 2);
+  }
+
+  function renderLogin() {
+    app.innerHTML = `<section class="login">
+      <h1 class="h1">${esc(t("loginH"))}</h1><p class="lead">${esc(t("loginP"))}</p>
+      ${st.err ? `<p class="err" role="alert">${esc(st.err)}</p>` : ""}
+      ${!API && !demo ? `<p class="err" role="alert">${esc(t("errNoApi"))}<br><span lang="pt-BR" dir="ltr">Colar o endereço do App da Web em agenda-config.js (ver apps-script/LEIAME.md). Para testar: admin.html?demo=1</span></p>` : ""}
+      <form id="loginForm" novalidate>
+        <div class="fld"><label for="pin">${esc(t("pin"))}</label><input class="inp num" id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="32" required></div>
+        <button type="submit" class="btn btn-main" style="width:100%"${st.busy ? " disabled" : ""}>${esc(t("enter"))}</button>
+      </form></section>`;
+    const p = $("#pin"); if (p && !st.busy) p.focus();
+  }
+
+  function dayCountLabel(n) { return n === 0 ? t("dayCount0") : n === 1 ? t("dayCount1") : fill(t("dayCountN"), { n }); }
+
+  function agendaHtml() {
+    const s = st.settings, now = today();
+    const live = st.bookings.filter((b) => b.status === "confirmed");
+    let h = `<div class="bar"><h1 class="h2">${esc(t("agendaH"))}</h1><div class="bar-btns">
+      <button type="button" class="btn btn-s btn-line" data-act="refresh">${ICON.ref}<span>${esc(t("refresh"))}</span></button>
+      <button type="button" class="btn btn-s btn-main" data-act="add">${ICON.plus}<span>${esc(t("add"))}</span></button></div></div>`;
+    if (st.err) h += `<p class="err" role="alert">${esc(st.err)}</p>`;
+    if (st.adding) h += addHtml();
+    h += `<div class="days" role="group">`;
+    for (let i = 0; i < 21; i++) {
+      const d = A.addDays(now, i), n = live.filter((b) => b.date === d).length;
+      const closed = !(s.hours[A.weekday(d)] || []).length;
+      const top = i === 0 ? t("today") : i === 1 ? t("tomorrow") : t("wd")[A.weekday(d)];
+      h += `<button type="button" class="day${closed ? " closed" : ""}${n ? " has" : ""}" data-act="day" data-d="${d}" aria-pressed="${d === st.sel}" aria-label="${esc(longDate(d) + ", " + dayCountLabel(n))}"><span class="wd">${esc(top)}</span><span class="dn">${+d.slice(8)}</span><span class="ct">${n ? esc(n) : ""}</span></button>`;
+    }
+    h += `</div>`;
+    const d = st.sel, rows = st.bookings.filter((b) => b.date === d);
+    const hrs = s.hours[A.weekday(d)] || [], blocks = s.blocks.filter((b) => b.date === d);
+    const rng = (a, b) => `<bdi dir="ltr">${esc(a)}–${esc(b)}</bdi>`;
+    const info = [hrs.length ? fill(esc(t("dayHours")), { h: hrs.map((r) => rng(r[0], r[1])).join(", ") }) : esc(t("dayClosed"))]
+      .concat(blocks.map((b) => (b.from === "00:00" && b.to === "24:00" ? esc(t("blockedDay")) : fill(esc(t("blocked")).replace("{f}–{t}", "{r}"), { r: rng(b.from, b.to) })) + (b.note ? ` (${esc(b.note)})` : "")));
+    h += `<div class="dayhead"><h3>${esc(longDate(d))} · ${esc(dayCountLabel(rows.filter((b) => b.status === "confirmed").length))}</h3><p>${info.join(" · ")}</p></div>`;
+    if (!rows.length) h += `<p class="empty">${esc(t("emptyDay"))}</p>`;
+    else {
+      h += `<ul class="list">` + rows.map((b) => {
+        const off = b.status !== "confirmed", wa = A.waNumber(b.phone);
+        const src = b.source === "admin" ? t("manual") : b.source === "site" ? t("fromSite") : "";
+        return `<li class="bk${off ? " off" : ""}">
+          <span class="bk-t">${esc(b.time)}<small>${esc(b.minutes)} ${esc(t("min"))}</small></span>
+          <div class="bk-m"><b>${esc(b.name)}${src ? `<span class="src">${esc(src)}</span>` : ""}${off ? `<span class="src">${esc(t("cancelled"))}</span>` : ""}</b>
+            <span>${esc(b.service)}${b.phone ? ` · <span dir="ltr" style="display:inline">${esc(b.phone)}</span>` : ""}</span>${b.note ? `<span class="note">${esc(b.note)}</span>` : ""}</div>
+          <div class="bk-a">${wa ? `<a class="ib" href="https://wa.me/${wa}" target="_blank" rel="noopener" aria-label="${esc(fill(t("aWa"), { n: b.name }))}">${ICON.wa}</a><a class="ib" href="tel:${esc(b.phone)}" aria-label="${esc(fill(t("aCall"), { n: b.name }))}">${ICON.tel}</a>` : ""}
+            ${off ? "" : `<button type="button" class="ib ib-x" data-act="cancel" data-id="${esc(b.id)}" aria-label="${esc(fill(t("aCancel"), { n: b.name }))}">${ICON.x}</button>`}</div></li>`;
+      }).join("") + `</ul>`;
+    }
+    return h;
+  }
+
+  function addHtml() {
+    const s = st.settings, svcs = A.bookable(s), f = st.addForm || {};
+    const opt = (v, l, sel) => `<option value="${esc(v)}"${sel ? " selected" : ""}>${esc(l)}</option>`;
+    return `<form class="card" id="addForm" novalidate>
+      <h2 class="sec-h" style="margin-bottom:14px">${esc(t("newH"))}</h2>
+      ${st.addErr ? `<p class="err" role="alert">${esc(st.addErr)}${st.addForce ? ` <button type="button" class="link link-red" data-act="force">${esc(t("force"))}</button>` : ""}</p>` : ""}
+      <div class="grid2">
+        <div class="fld"><label for="aSvc">${esc(t("fSvc"))}</label><select class="inp" id="aSvc" name="svc">${svcs.map((v) => opt(v.id, `${v[lang] || v.he} · ${v.minutes} ${t("min")}`, f.svc === v.id)).join("")}${opt("", t("fOther"), f.svc === "")}</select></div>
+        <div class="fld" id="aMinBox"${f.svc === "" || !svcs.length ? "" : " hidden"}><label for="aMin">${esc(t("fMin"))}</label><input class="inp num" id="aMin" name="minutes" type="number" min="5" max="480" step="5" inputmode="numeric" value="${esc(f.minutes || "")}"></div>
+        <div class="fld"><label for="aDate">${esc(t("fDate"))}</label><input class="inp" id="aDate" name="date" type="date" value="${esc(f.date || st.sel)}"></div>
+        <div class="fld"><label for="aTime">${esc(t("fTime"))}</label><input class="inp" id="aTime" name="time" type="time" step="300" value="${esc(f.time || "")}"></div>
+        <div class="fld"><label for="aName">${esc(t("fName"))}</label><input class="inp" id="aName" name="name" maxlength="60" autocomplete="off" value="${esc(f.name || "")}"></div>
+        <div class="fld"><label for="aPhone">${esc(t("fPhone"))}</label><input class="inp num" id="aPhone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="off" value="${esc(f.phone || "")}"></div>
+      </div>
+      <div class="fld"><label for="aNote">${esc(t("fNote"))}</label><input class="inp" id="aNote" name="note" maxlength="200" autocomplete="off" value="${esc(f.note || "")}"></div>
+      <div class="acts"><button type="submit" class="btn btn-main"${st.busy ? " disabled" : ""}>${esc(t("save"))}</button><button type="button" class="link" data-act="addCancel">${esc(t("cancel"))}</button></div>
+    </form>`;
+  }
+
+  function settingsHtml() {
+    const d = st.draft;
+    const inp = (attrs) => (attrs.includes("class=") ? `<input ${attrs}>` : `<input class="inp" ${attrs}>`);
+    let h = "";
+    if (st.err) h += `<p class="err" role="alert" style="margin-top:20px">${esc(st.err)}</p>`;
+    h += `<section class="sec"><h2 class="sec-h"><span class="n">01</span>${esc(t("hoursH"))}</h2><p class="hint">${esc(t("hoursP"))}</p>`;
+    for (let i = 0; i < 7; i++) {
+      const r = d.hours[i] || [], open = r.length > 0;
+      h += `<div class="hrow"><span class="dname">${esc(t("days")[i])}</span>
+        <label class="sw"><input type="checkbox" data-h="open" data-day="${i}"${open ? " checked" : ""}><span>${esc(t("open"))}</span></label>
+        <div class="ranges">${open ? r.map((x, j) => `<span class="rng">${inp(`type="time" step="300" data-h="from" data-day="${i}" data-r="${j}" value="${esc(x[0])}" aria-label="${esc(t("days")[i] + " " + t("from"))}"`)}<span>–</span>${inp(`type="time" step="300" data-h="to" data-day="${i}" data-r="${j}" value="${esc(x[1])}" aria-label="${esc(t("days")[i] + " " + t("to"))}"`)}</span>`).join("")
+          + (r.length < 2 ? `<button type="button" class="link" data-act="break" data-day="${i}">${esc(t("addBreak"))}</button>` : `<button type="button" class="link" data-act="nobreak" data-day="${i}">${esc(t("noBreak"))}</button>`) : ""}</div></div>`;
+    }
+    h += `</section>`;
+    h += `<section class="sec"><h2 class="sec-h"><span class="n">02</span>${esc(t("svcH"))}</h2><p class="hint">${esc(t("svcP"))}</p>`;
+    d.services.forEach((v, i) => {
+      h += `<div class="srow">
+        <div class="fld f-he"><label class="lbl" for="sh${i}">${esc(t("svcHe"))}</label>${inp(`id="sh${i}" data-s="he" data-i="${i}" maxlength="60" value="${esc(v.he)}"`)}</div>
+        <div class="fld f-en"><label class="lbl" for="se${i}">${esc(t("svcEn"))}</label>${inp(`id="se${i}" data-s="en" data-i="${i}" maxlength="60" dir="ltr" value="${esc(v.en)}"`)}</div>
+        <div class="fld f-mi"><label class="lbl" for="sm${i}">${esc(t("svcMin"))}</label>${inp(`id="sm${i}" class="inp num" data-s="minutes" data-i="${i}" type="number" min="5" max="480" step="5" inputmode="numeric" value="${esc(v.minutes ?? "")}"`)}</div>
+        <div class="fld f-pr"><label class="lbl" for="sp${i}">${esc(t("svcPrice"))}</label>${inp(`id="sp${i}" class="inp num" data-s="price" data-i="${i}" type="number" min="0" step="1" inputmode="decimal" value="${esc(v.price ?? "")}"`)}</div>
+        <button type="button" class="ib ib-x x" data-act="delSvc" data-i="${i}" aria-label="${esc(fill(t("delSvc"), { s: v[lang] || v.he || "" }).trim())}">${ICON.x}</button></div>`;
+    });
+    h += `<p style="margin-top:12px"><button type="button" class="link" data-act="addSvc">${esc(t("addSvc"))}</button></p></section>`;
+    const nb = st.newBlock || { date: today(), all: true, from: "", to: "", note: "" };
+    h += `<section class="sec"><h2 class="sec-h"><span class="n">03</span>${esc(t("blkH"))}</h2><p class="hint">${esc(t("blkP"))}</p>
+      <div class="badd">
+        <div class="fld f-date"><label class="lbl" for="bDate">${esc(t("fDate"))}</label>${inp(`id="bDate" type="date" data-b="date" value="${esc(nb.date)}"`)}</div>
+        <label class="sw f-all"><input type="checkbox" data-b="all"${nb.all ? " checked" : ""}><span>${esc(t("allDay"))}</span></label>
+        <div class="fld"${nb.all ? " hidden" : ""}><label class="lbl" for="bFrom">${esc(t("from"))}</label>${inp(`id="bFrom" type="time" step="300" data-b="from" value="${esc(nb.from)}"`)}</div>
+        <div class="fld"${nb.all ? " hidden" : ""}><label class="lbl" for="bTo">${esc(t("to"))}</label>${inp(`id="bTo" type="time" step="300" data-b="to" value="${esc(nb.to)}"`)}</div>
+        <div class="fld f-note"><label class="lbl" for="bNote">${esc(t("note"))}</label>${inp(`id="bNote" data-b="note" maxlength="80" value="${esc(nb.note)}"`)}</div>
+      </div>
+      <p><button type="button" class="btn btn-s btn-line" data-act="addBlk">${esc(t("addBlk"))}</button></p>`;
+    const blocks = d.blocks.filter((b) => b.date >= today());
+    h += blocks.length ? `<div style="margin-top:16px">` + blocks.map((b) => `<div class="brow"><span><b>${esc(longDate(b.date))}</b> · <span dir="ltr">${b.from === "00:00" && b.to === "24:00" ? esc(t("allDay")) : esc(b.from + "–" + b.to)}</span>${b.note ? ` · ${esc(b.note)}` : ""}</span><button type="button" class="link link-red" data-act="delBlk" data-id="${esc(b.id)}">${esc(t("del"))}</button></div>`).join("") + `</div>`
+      : `<p class="hint" style="margin-top:14px">${esc(t("blkNone"))}</p>`;
+    h += `</section>`;
+    const sel = (k, opts, cur) => `<select class="inp" data-g="${k}" id="g${k}">${opts.map((o) => `<option value="${o[0]}"${+o[0] === +cur ? " selected" : ""}>${esc(o[1])}</option>`).join("")}</select>`;
+    h += `<section class="sec"><h2 class="sec-h"><span class="n">04</span>${esc(t("genH"))}</h2><div class="gen" style="margin-top:12px">
+      <div class="fld"><label for="gstep">${esc(t("step"))}</label>${sel("step", [5, 10, 15, 20, 30, 45, 60].map((n) => [n, fill(t("stepOpt"), { n })]), d.step)}</div>
+      <div class="fld"><label for="gminNoticeMin">${esc(t("notice"))}</label>${sel("minNoticeMin", Object.keys(t("noticeOpts")).map((k) => [k, t("noticeOpts")[k]]), d.minNoticeMin)}</div>
+      <div class="fld"><label for="ghorizonDays">${esc(t("horizon"))}</label>${sel("horizonDays", [7, 14, 21, 30, 45, 60].map((n) => [n, fill(t("horizonOpt"), { n })]), d.horizonDays)}</div>
+    </div></section>`;
+    h += `<div class="savebar"><button type="button" class="btn btn-main" data-act="saveSettings"${st.busy ? " disabled" : ""}>${esc(t("saveSettings"))}</button>
+      ${st.dirty ? `<span class="dirty">${esc(t("dirty"))}</span>` : st.saved ? `<span class="ok" role="status">${esc(t("saved"))}</span>` : ""}</div>`;
+    return h;
+  }
+
+  /* ---------- ações ---------- */
+  function startDraft() { st.draft = JSON.parse(JSON.stringify(st.settings)); st.dirty = false; }
+  function markDirty() {
+    if (st.dirty) return;
+    st.dirty = true; st.saved = false;
+    const bar = $(".savebar"); if (!bar) return;
+    const old = bar.querySelector(".dirty,.ok"); if (old) old.remove();
+    bar.insertAdjacentHTML("beforeend", `<span class="dirty">${esc(t("dirty"))}</span>`);
+  }
+
+  app.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (e.target.id === "loginForm") { const p = $("#pin").value.trim(); if (p) login(p); return; }
+    if (e.target.id === "addForm") return saveAdd(false);
+  });
+  function readAdd() {
+    const v = (id) => ($(id) ? $(id).value.trim() : "");
+    st.addForm = { svc: v("#aSvc"), minutes: v("#aMin"), date: v("#aDate"), time: v("#aTime"), name: v("#aName"), phone: v("#aPhone"), note: v("#aNote") };
+    return st.addForm;
+  }
+  function saveAdd(force) {
+    const f = readAdd();
+    st.busy = true; st.addErr = ""; render();
+    api("admin_book", { pin: st.pin, serviceId: f.svc, minutes: f.minutes, date: f.date, time: f.time, name: f.name, phone: f.phone, note: f.note, force })
+      .then((r) => {
+        st.busy = false;
+        if (r && r.ok) { st.adding = false; st.addForm = null; st.addForce = false; st.sel = r.booking.date; return loadList(); }
+        st.addErr = errText(r && r.error); st.addForce = r && r.error === "taken"; render();
+      }).catch(() => { st.busy = false; st.addErr = t("errNet"); render(); });
+  }
+
+  app.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act],[data-tab]");
+    if (!b) return;
+    if (b.dataset.tab) {
+      if (st.tab === b.dataset.tab) return;
+      st.tab = b.dataset.tab; st.err = ""; st.saved = false;
+      if (st.tab === "settings") startDraft(); else loadList();
+      render(); return;
+    }
+    const act = b.dataset.act, d = st.draft;
+    if (act === "day") { st.sel = b.dataset.d; if (st.adding) { readAdd(); st.addForm.date = st.sel; } render(); }
+    else if (act === "refresh") { st.err = ""; loadList(); }
+    else if (act === "add") { st.adding = !st.adding; st.addErr = ""; st.addForce = false; st.addForm = st.addForm || { date: st.sel, svc: (A.bookable(st.settings)[0] || {}).id || "" }; render(); if (st.adding) { const n = $("#aTime"); if (n) n.focus(); } }
+    else if (act === "addCancel") { st.adding = false; st.addForm = null; st.addErr = ""; render(); }
+    else if (act === "force") saveAdd(true);
+    else if (act === "cancel") {
+      const bk = st.bookings.find((x) => x.id === b.dataset.id);
+      if (!bk || !confirm(fill(t("confirmCancel"), { n: bk.name, t: bk.time }))) return;
+      api("admin_cancel", { pin: st.pin, id: bk.id }).then((r) => { if (!r || !r.ok) st.err = errText(r && r.error); loadList(); }).catch(() => { st.err = t("errNet"); render(); });
+    }
+    else if (act === "break") { const r = d.hours[b.dataset.day]; d.hours[b.dataset.day] = [[r[0][0], ""], ["", r[0][1]]]; markDirty(); render(); const n = $(`[data-h="to"][data-day="${b.dataset.day}"][data-r="0"]`); if (n) n.focus(); }
+    else if (act === "nobreak") { const r = d.hours[b.dataset.day]; d.hours[b.dataset.day] = [[r[0][0], r[r.length - 1][1]]]; markDirty(); render(); }
+    else if (act === "addSvc") { d.services.push({ id: "", he: "", en: "", minutes: null, price: null }); markDirty(); render(); const n = $(`#sh${d.services.length - 1}`); if (n) n.focus(); }
+    else if (act === "delSvc") { d.services.splice(+b.dataset.i, 1); markDirty(); render(); }
+    else if (act === "addBlk") {
+      const nb = st.newBlock || { date: today(), all: true, from: "", to: "", note: "" };
+      const from = nb.all ? "00:00" : nb.from, to = nb.all ? "24:00" : nb.to;
+      if (!A.parseDate(nb.date) || !(A.toMin(to) > A.toMin(from))) { st.err = t("errWhen"); render(); return; }
+      d.blocks.push({ id: "", date: nb.date, from, to, note: nb.note });
+      st.newBlock = null; st.err = ""; markDirty(); render();
+    }
+    else if (act === "delBlk") { d.blocks = d.blocks.filter((x) => x.id !== b.dataset.id); markDirty(); render(); }
+    else if (act === "saveSettings") saveSettings();
+  });
+
+  app.addEventListener("change", (e) => {
+    const el = e.target, d = st.draft;
+    if (el.id === "aSvc") { readAdd(); $("#aMinBox").hidden = el.value !== ""; return; }
+    if (!d) return;
+    if (el.dataset.h) {
+      const day = +el.dataset.day;
+      if (el.dataset.h === "open") { d.hours[day] = el.checked ? [["", ""]] : []; markDirty(); render(); return; }
+      const r = d.hours[day][+el.dataset.r]; r[el.dataset.h === "from" ? 0 : 1] = el.value; markDirty(); return;
+    }
+    if (el.dataset.s) { const v = d.services[+el.dataset.i]; v[el.dataset.s] = el.dataset.s === "minutes" || el.dataset.s === "price" ? (el.value === "" ? null : +el.value) : el.value; markDirty(); return; }
+    if (el.dataset.g) { d[el.dataset.g] = +el.value; markDirty(); return; }
+    if (el.dataset.b) {
+      st.newBlock = st.newBlock || { date: today(), all: true, from: "", to: "", note: "" };
+      st.newBlock[el.dataset.b] = el.type === "checkbox" ? el.checked : el.value;
+      if (el.dataset.b === "all") render();
+    }
+  });
+  app.addEventListener("input", (e) => { if (e.target.dataset.s || e.target.dataset.b === "note") e.target.dispatchEvent(new Event("change", { bubbles: true })); });
+
+  function saveSettings() {
+    const d = st.draft;
+    for (let i = 0; i < 7; i++) for (const r of d.hours[i]) if (!(A.toMin(r[1]) > A.toMin(r[0]))) { st.err = `${t("days")[i]}: ${t("errHours")}`; render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    st.busy = true; st.err = ""; render();
+    api("admin_settings_save", { pin: st.pin, settings: d }).then((r) => {
+      st.busy = false;
+      if (r && r.ok) { st.settings = r.settings; startDraft(); st.saved = true; }
+      else st.err = errText(r && r.error);
+      render();
+    }).catch(() => { st.busy = false; st.err = t("errNet"); render(); });
+  }
+
+  $("#logout").addEventListener("click", logout);
+  $("#langBtn").addEventListener("click", () => { lang = lang === "he" ? "en" : "he"; try { localStorage.setItem("nh-lang", lang); } catch (e) {} render(); });
+  window.addEventListener("beforeunload", (e) => { if (st.dirty) { e.preventDefault(); e.returnValue = ""; } });
+  setInterval(() => { if (st.settings && st.tab === "agenda" && !st.adding && document.visibilityState === "visible") loadList(); }, 60000);
+
+  render();
+  if (st.pin) login(st.pin);
+})();
+</script>
+</body>
+</html>
