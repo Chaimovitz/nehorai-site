@@ -121,6 +121,13 @@ html[dir="ltr"] .bk-t{text-align:start}
 /* formulário de tour novo */
 .card{margin:16px 0 8px;padding:20px;border:1.5px solid var(--ink);background:#FCFCFB}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.slot-box{margin:0 0 16px}
+.slot-part{margin:4px 0 8px;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:10px}
+.slot-part::after{content:"";flex:1;border-top:1px solid var(--hair2)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin:0 0 12px}
+.slot{min-height:44px;border:1px solid var(--hair2);background:var(--paper);color:var(--ink);font-family:var(--f-en);font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;cursor:pointer;direction:ltr;transition:background-color .15s,border-color .15s}
+.slot:hover{border-color:var(--ink)}
+.slot[aria-pressed="true"]{background:var(--mint);border-color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:6px}
 
 /* configurações */
@@ -205,7 +212,7 @@ html[dir="ltr"] .bk-t{text-align:start}
       min: "דק׳", fromSite: "מהאתר", manual: "ידני", cancelled: "בוטל",
       aWa: "לשלוח וואטסאפ ל{n}", aCall: "להתקשר ל{n}", aCancel: "לבטל את התור של {n}",
       confirmCancel: "לבטל את התור של {n} ב־{t}?",
-      newH: "תור חדש", fSvc: "שירות", fOther: "אחר (לכתוב משך)", fMin: "משך בדקות", fDate: "תאריך", fTime: "שעה",
+      newH: "תור חדש", fSvc: "שירות", fOther: "אחר (לכתוב משך)", fMin: "משך בדקות", fDate: "תאריך", fTime: "שעה", slotsMorning: "בוקר", slotsNoon: "צהריים", slotsEvening: "ערב", noSlots: "אין שעות פנויות ביום הזה.", pickSvcFirst: "קודם בוחרים שירות או כותבים משך.", errPickTime: "צריך לבחור שעה.",
       fName: "שם", fPhone: "טלפון (לא חובה)", fNote: "הערה (לא חובה)", save: "שמירה", cancel: "ביטול",
       errTaken: "כבר יש תור שחופף לשעה הזאת.", force: "לקבוע בכל זאת", errName: "צריך שם.", errPhone: "מספר הטלפון לא תקין.",
       errWhen: "צריך תאריך ושעה.", errSvc: "צריך לבחור שירות, או לכתוב משך.",
@@ -239,7 +246,7 @@ html[dir="ltr"] .bk-t{text-align:start}
       min: "min", fromSite: "website", manual: "manual", cancelled: "Cancelled",
       aWa: "Send {n} a WhatsApp", aCall: "Call {n}", aCancel: "Cancel {n}'s booking",
       confirmCancel: "Cancel {n}'s booking at {t}?",
-      newH: "New booking", fSvc: "Service", fOther: "Other (set duration)", fMin: "Duration in minutes", fDate: "Date", fTime: "Time",
+      newH: "New booking", fSvc: "Service", fOther: "Other (set duration)", fMin: "Duration in minutes", fDate: "Date", fTime: "Time", slotsMorning: "Morning", slotsNoon: "Afternoon", slotsEvening: "Evening", noSlots: "No open times on this day.", pickSvcFirst: "Pick a service or enter a duration first.", errPickTime: "Please pick a time.",
       fName: "Name", fPhone: "Phone (optional)", fNote: "Note (optional)", save: "Save", cancel: "Cancel",
       errTaken: "This overlaps another booking.", force: "Book anyway", errName: "Please enter a name.", errPhone: "That phone number isn't valid.",
       errWhen: "Please pick a date and time.", errSvc: "Pick a service, or enter a duration.",
@@ -393,14 +400,30 @@ html[dir="ltr"] .bk-t{text-align:start}
   function addHtml() {
     const s = st.settings, svcs = A.bookable(s), f = st.addForm || {};
     const opt = (v, l, sel) => `<option value="${esc(v)}"${sel ? " selected" : ""}>${esc(l)}</option>`;
+    const date = f.date || st.sel;
+    const v0 = f.svc ? svcs.find((v) => v.id === f.svc) : null;
+    const mins = f.svc ? (v0 ? v0.minutes : 0) : (+f.minutes || 0);
+    // só os horários livres do dia, como o cliente vê no site (sem antecedência mínima: serve para quem chega agora)
+    const busy = st.bookings.filter((x) => x.status === "confirmed");
+    const slots = mins ? A.freeSlots(Object.assign({}, s, { minNoticeMin: 0, horizonDays: 60 }), busy, date, mins, A.nowIn(A.TZ)) : [];
+    if (f.time && slots.indexOf(f.time) < 0) f.time = "";
+    let times = "";
+    if (!mins) times = `<p class="hint">${esc(t("pickSvcFirst"))}</p>`;
+    else if (!slots.length) times = `<p class="hint">${esc(t("noSlots"))}</p>`;
+    else [[t("slotsMorning"), 0, 720], [t("slotsNoon"), 720, 1020], [t("slotsEvening"), 1020, 1441]].forEach(([label, lo, hi]) => {
+      const list = slots.filter((x) => A.toMin(x) >= lo && A.toMin(x) < hi);
+      if (list.length) times += `<p class="slot-part">${esc(label)}</p><div class="slots">` + list.map((x) => `<button type="button" class="slot" data-act="pickTime" data-t="${x}" aria-pressed="${x === f.time}">${x}</button>`).join("") + `</div>`;
+    });
     return `<form class="card" id="addForm" novalidate>
       <h2 class="sec-h" style="margin-bottom:14px">${esc(t("newH"))}</h2>
-      ${st.addErr ? `<p class="err" role="alert">${esc(st.addErr)}${st.addForce ? ` <button type="button" class="link link-red" data-act="force">${esc(t("force"))}</button>` : ""}</p>` : ""}
+      ${st.addErr ? `<p class="err" role="alert">${esc(st.addErr)}</p>` : ""}
       <div class="grid2">
         <div class="fld"><label for="aSvc">${esc(t("fSvc"))}</label><select class="inp" id="aSvc" name="svc">${svcs.map((v) => opt(v.id, `${v[lang] || v.he} · ${v.minutes} ${t("min")}`, f.svc === v.id)).join("")}${opt("", t("fOther"), f.svc === "")}</select></div>
         <div class="fld" id="aMinBox"${f.svc === "" || !svcs.length ? "" : " hidden"}><label for="aMin">${esc(t("fMin"))}</label><input class="inp num" id="aMin" name="minutes" type="number" min="5" max="480" step="5" inputmode="numeric" value="${esc(f.minutes || "")}"></div>
-        <div class="fld"><label for="aDate">${esc(t("fDate"))}</label><input class="inp" id="aDate" name="date" type="date" value="${esc(f.date || st.sel)}"></div>
-        <div class="fld"><label for="aTime">${esc(t("fTime"))}</label><input class="inp" id="aTime" name="time" type="time" step="300" value="${esc(f.time || "")}"></div>
+        <div class="fld"><label for="aDate">${esc(t("fDate"))}</label><input class="inp" id="aDate" name="date" type="date" value="${esc(date)}"></div>
+      </div>
+      <div class="slot-box" role="group" aria-labelledby="aTimeL"><p class="lbl" id="aTimeL">${esc(t("fTime"))}</p><input type="hidden" id="aTime" value="${esc(f.time || "")}">${times}</div>
+      <div class="grid2">
         <div class="fld"><label for="aName">${esc(t("fName"))}</label><input class="inp" id="aName" name="name" maxlength="60" autocomplete="off" value="${esc(f.name || "")}"></div>
         <div class="fld"><label for="aPhone">${esc(t("fPhone"))}</label><input class="inp num" id="aPhone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="off" value="${esc(f.phone || "")}"></div>
       </div>
@@ -471,21 +494,24 @@ html[dir="ltr"] .bk-t{text-align:start}
   app.addEventListener("submit", (e) => {
     e.preventDefault();
     if (e.target.id === "loginForm") { const p = $("#pin").value.trim(); if (p) login(p); return; }
-    if (e.target.id === "addForm") return saveAdd(false);
+    if (e.target.id === "addForm") return saveAdd();
   });
   function readAdd() {
     const v = (id) => ($(id) ? $(id).value.trim() : "");
     st.addForm = { svc: v("#aSvc"), minutes: v("#aMin"), date: v("#aDate"), time: v("#aTime"), name: v("#aName"), phone: v("#aPhone"), note: v("#aNote") };
     return st.addForm;
   }
-  function saveAdd(force) {
+  function saveAdd() {
     const f = readAdd();
+    if (!f.time) { st.addErr = t("errPickTime"); render(); return; }
     st.busy = true; st.addErr = ""; render();
-    api("admin_book", { pin: st.pin, serviceId: f.svc, minutes: f.minutes, date: f.date, time: f.time, name: f.name, phone: f.phone, note: f.note, force })
+    api("admin_book", { pin: st.pin, serviceId: f.svc, minutes: f.minutes, date: f.date, time: f.time, name: f.name, phone: f.phone, note: f.note })
       .then((r) => {
         st.busy = false;
         if (r && r.ok) { st.adding = false; st.addForm = null; st.addForce = false; st.sel = r.booking.date; return loadList(); }
-        st.addErr = errText(r && r.error); st.addForce = r && r.error === "taken"; render();
+        st.addErr = errText(r && r.error);
+        if (r && r.error === "taken") { st.addForm.time = ""; return loadList(); }
+        render();
       }).catch(() => { st.busy = false; st.addErr = t("errNet"); render(); });
   }
 
@@ -501,9 +527,9 @@ html[dir="ltr"] .bk-t{text-align:start}
     const act = b.dataset.act, d = st.draft;
     if (act === "day") { st.sel = b.dataset.d; if (st.adding) { readAdd(); st.addForm.date = st.sel; } render(); }
     else if (act === "refresh") { st.err = ""; loadList(); }
-    else if (act === "add") { st.adding = !st.adding; st.addErr = ""; st.addForce = false; st.addForm = st.addForm || { date: st.sel, svc: (A.bookable(st.settings)[0] || {}).id || "" }; render(); if (st.adding) { const n = $("#aTime"); if (n) n.focus(); } }
+    else if (act === "add") { st.adding = !st.adding; st.addErr = ""; st.addForce = false; st.addForm = st.addForm || { date: st.sel, svc: (A.bookable(st.settings)[0] || {}).id || "" }; render(); if (st.adding) { const n = $("#aSvc"); if (n) n.focus(); } }
     else if (act === "addCancel") { st.adding = false; st.addForm = null; st.addErr = ""; render(); }
-    else if (act === "force") saveAdd(true);
+    else if (act === "pickTime") { readAdd(); st.addForm.time = b.dataset.t; st.addErr = ""; render(); }
     else if (act === "cancel") {
       const bk = st.bookings.find((x) => x.id === b.dataset.id);
       if (!bk || !confirm(fill(t("confirmCancel"), { n: bk.name, t: bk.time }))) return;
@@ -526,7 +552,8 @@ html[dir="ltr"] .bk-t{text-align:start}
 
   app.addEventListener("change", (e) => {
     const el = e.target, d = st.draft;
-    if (el.id === "aSvc") { readAdd(); $("#aMinBox").hidden = el.value !== ""; return; }
+    if (el.id === "aSvc" || el.id === "aMin") { readAdd(); render(); return; }
+    if (el.id === "aDate") { readAdd(); if (A.parseDate(st.addForm.date)) st.sel = st.addForm.date; render(); return; }
     if (!d) return;
     if (el.dataset.h) {
       const day = +el.dataset.day;
