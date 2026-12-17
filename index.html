@@ -308,7 +308,7 @@ html.bk-lock{overflow:hidden}
 .bk-steps li.ok{color:var(--ink2)}
 .bk-steps .n{font-family:var(--f-mono);font-size:12px;margin-inline-end:8px;color:var(--teal)}
 .bk-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:28px clamp(20px,4vw,40px) 48px}
-.bk-demo{direction:ltr;text-align:left;margin:0 0 22px;padding:10px 14px;border:1px dashed #B59A2A;background:#FFF6CC;color:#5A4A00;font-size:13px;line-height:1.5}
+.bk-demo{margin:0 0 22px;padding:10px 14px;border:1px dashed #B59A2A;background:#FFF6CC;color:#5A4A00;font-size:13px;line-height:1.5}
 .bk-q{margin:0 0 20px;font-weight:800;font-stretch:92%;font-size:clamp(26px,3.2vw,34px);line-height:1.1;letter-spacing:-.01em}
 .bk-q:focus{outline:none}
 html[lang="en"] .bk-q{font-stretch:100%;letter-spacing:-.02em}
@@ -377,7 +377,7 @@ html[lang="en"] .bk-q{font-stretch:100%;letter-spacing:-.02em}
 <body>
 <a class="skip" href="#main" data-i18n="skip">דילוג לתוכן</a>
 
-<p class="demo-bar" id="demoBar" lang="pt-BR" dir="ltr" hidden>Modo demonstração: horários, durações e agendamentos são exemplos e ficam só neste navegador. Para ver o site real, abra sem <b>?demo=1</b>.</p>
+<p class="demo-bar" id="demoBar" data-i18n="demoBar" hidden>גרסת הדגמה: השעות והשירותים כאן הם לדוגמה. אפשר לנסות לקבוע תור. שום דבר לא נשלח, והכול נשמר רק בדפדפן הזה.</p>
 <header class="top" id="top">
   <div class="wrap top-in">
     <div class="top-start">
@@ -616,6 +616,8 @@ const I18N = {
     pricesTapB: "לוחצים על \"לקבוע תור\", בוחרים יום ושעה פנויים, וזהו.",
     bookPB: "בוחרים שעה פנויה כאן באתר, והתור נקבע מיד. יש שאלה? אפשר לשלוח הודעה בוואטסאפ.",
     adminLink: "ניהול",
+    demoBar: "גרסת הדגמה: השעות והשירותים כאן הם לדוגמה. אפשר לנסות לקבוע תור. שום דבר לא נשלח, והכול נשמר רק בדפדפן הזה.",
+    demoNote: "הדגמה: שעות ומשכי זמן לדוגמה. התור נשמר רק בדפדפן הזה ולא נשלח לאף אחד.",
     bkTitle: "קביעת תור", bkS1: "שירות", bkS2: "יום ושעה", bkS3: "פרטים",
     bkQ1: "מה עושים?", bkQ2: "מתי נוח לך?", bkQ3: "על איזה שם לרשום?",
     bkChange: "לשנות", bkToday: "היום", bkTomorrow: "מחר",
@@ -676,6 +678,8 @@ const I18N = {
     pricesTapB: "Tap “Book”, pick an open day and time, and you're done.",
     bookPB: "Pick an open slot right here and your booking is confirmed at once. Got a question? Send a WhatsApp message.",
     adminLink: "Admin",
+    demoBar: "Demo version: the hours and services here are examples. Go ahead and book. Nothing is sent, and everything stays in this browser.",
+    demoNote: "Demo: example hours and durations. The booking stays in this browser and isn't sent to anyone.",
     bkTitle: "Book an appointment", bkS1: "Service", bkS2: "Day & time", bkS3: "Details",
     bkQ1: "What are we doing?", bkQ2: "When suits you?", bkQ3: "Whose name is it under?",
     bkChange: "Change", bkToday: "Today", bkTomorrow: "Tomorrow",
@@ -719,7 +723,7 @@ const I18N = {
   const t = (k) => I18N[lang][k];
   /* agendamento no site: com planilha ligada (CONFIG.booking.api) ou em demonstração (?demo=1) */
   const AG = NHAgenda, BKC = CONFIG.booking || {};
-  const demo = !BKC.api && (qs.get("demo") === "1" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname));
+  const demo = qs.get("demo") === "1" || (!BKC.api && /^(localhost|127\.0\.0\.1)$/.test(location.hostname));   // ?demo=1 = exemplo no navegador, nunca toca na agenda real
   let bookMode = !!BKC.api || demo;
   let pub = null, pubP = null, pubAt = 0;
   const tt = (k) => (bookMode && I18N[lang][k + "B"] != null ? I18N[lang][k + "B"] : I18N[lang][k]);
@@ -1003,7 +1007,7 @@ const I18N = {
     if (v.price) rows.push([t("bkSumPrice"), `<span dir="ltr">${esc(priceTxt(v))}</span>`]);
     return `<dl class="bk-sum">${rows.map((r) => `<div><dt>${esc(r[0])}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>`;
   }
-  const demoNote = () => (demo ? `<p class="bk-demo" lang="pt-BR">Demonstração: horários e durações de exemplo. O que for marcado aqui fica só neste navegador.</p>` : "");
+  const demoNote = () => (demo ? `<p class="bk-demo">${esc(t("demoNote"))}</p>` : "");
   const waBtn = (cls) => `<a class="btn ${cls || "btn-line"}" href="${esc(waUrl())}" target="_blank" rel="noopener">${ICON_WA}<span>${esc(t("ctaMsg"))}</span></a>`;
 
   function bkRender(focus) {

@@ -167,7 +167,7 @@ html[dir="ltr"] .bk-t{text-align:start}
 </style>
 </head>
 <body>
-<p class="demo-bar" id="demoBar" lang="pt-BR" dir="ltr" hidden>Modo demonstração: qualquer código entra, e os horários e clientes são exemplos que ficam só neste navegador.</p>
+<p class="demo-bar" id="demoBar" hidden></p>
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="./" id="home"><span class="wm" lang="en">AMZALEG</span><span class="tag" id="tag">ניהול</span></a>
@@ -187,7 +187,7 @@ html[dir="ltr"] .bk-t{text-align:start}
   const A = NHAgenda;
   const API = (typeof NH_AGENDA_API === "string" ? NH_AGENDA_API : "").trim();
   const qs = new URLSearchParams(location.search);
-  const demo = !API && (qs.get("demo") === "1" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname));
+  const demo = qs.get("demo") === "1" || (!API && /^(localhost|127\.0\.0\.1)$/.test(location.hostname));   // ?demo=1 = exemplo no navegador, nunca toca na agenda real
 
   const T = {
     he: {
@@ -221,7 +221,8 @@ html[dir="ltr"] .bk-t{text-align:start}
       horizon: "כמה ימים קדימה אפשר לקבוע", horizonOpt: "{n} ימים",
       saveSettings: "שמירת ההגדרות", saved: "נשמר.", dirty: "יש שינויים שלא נשמרו.",
       errHours: "יש שעה לא תקינה: שעת הסיום צריכה להיות אחרי שעת ההתחלה.",
-      foot: "", siteLink: "חזרה לאתר"
+      foot: "", siteLink: "חזרה לאתר",
+      demoBar: "גרסת הדגמה: אפשר להיכנס עם כל קוד. השעות והלקוחות כאן הם לדוגמה, והכול נשמר רק בדפדפן הזה."
     },
     en: {
       title: "Admin · Amzaleg Barbershop", tag: "Admin", langBtn: "עב׳", logout: "Log out",
@@ -254,7 +255,8 @@ html[dir="ltr"] .bk-t{text-align:start}
       horizon: "How far ahead clients can book", horizonOpt: "{n} days",
       saveSettings: "Save settings", saved: "Saved.", dirty: "You have unsaved changes.",
       errHours: "One of the hours is invalid: the end time must be after the start time.",
-      foot: "", siteLink: "Back to the website"
+      foot: "", siteLink: "Back to the website",
+      demoBar: "Demo version: any code works. The hours and clients here are examples, and everything stays in this browser."
     }
   };
   let lang = "he";
@@ -317,7 +319,7 @@ html[dir="ltr"] .bk-t{text-align:start}
     document.title = t("title"); $("#tag").textContent = t("tag");
     $("#langBtn").textContent = t("langBtn"); $("#logout").textContent = t("logout");
     $("#logout").hidden = !st.settings;
-    $("#demoBar").hidden = !demo;
+    $("#demoBar").hidden = !demo; $("#demoBar").textContent = t("demoBar");
     if (!st.settings) return renderLogin();
     let h = `<div class="tabs" role="tablist">
       <button type="button" class="tab" role="tab" data-tab="agenda" aria-selected="${st.tab === "agenda"}">${esc(t("tabAgenda"))}</button>
