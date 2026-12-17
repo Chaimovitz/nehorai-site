@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */
 /* Code.gs — gerado de agenda-core.js + apps-script/servidor.js. Colar inteiro no editor do Apps Script. */
 /* agenda-core.js — lógica do agendamento do Nehorai.
    O mesmo arquivo roda em três lugares: no site (para mostrar os horários livres),
@@ -204,6 +205,7 @@ var NHAgenda = (function () {
     normPhone: normPhone, waNumber: waNumber, handle: handle, newId: newId, nowIn: nowIn };
 })();
 
+/** @OnlyCurrentDoc */  /* só esta planilha: o script não pede acesso às outras planilhas da conta */
 /* ===== Servidor do agendamento (Google Apps Script, ligado à planilha) =====
    Propriedades do script (Configurações do projeto → Propriedades do script):
      ADMIN_PIN     código de entrada do painel (obrigatório; quem cria é o barbeiro)

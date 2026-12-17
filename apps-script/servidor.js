@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */  /* só esta planilha: o script não pede acesso às outras planilhas da conta */
 /* ===== Servidor do agendamento (Google Apps Script, ligado à planilha) =====
    Propriedades do script (Configurações do projeto → Propriedades do script):
      ADMIN_PIN     código de entrada do painel (obrigatório; quem cria é o barbeiro)
